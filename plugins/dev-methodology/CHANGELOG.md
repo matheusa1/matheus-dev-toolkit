@@ -2,8 +2,15 @@
 
 Versões do plugin `dev-methodology` (semver). A versão vale para as
 duas manifests (`.claude-plugin/plugin.json` e
-`.codex-plugin/plugin.json`), que sobem sempre juntas. Atualize este
-arquivo no mesmo commit que muda a versão.
+`.codex-plugin/plugin.json`), que sobem sempre juntas. O Release Please
+atualiza este arquivo e os manifestos no PR de release.
+
+## 1.0.0 — 2026-12-08
+
+- Primeira versão estável do Dev Methodology para Claude Code e Codex.
+- Novos textos nos marketplaces explicam como o fluxo se adapta ao tamanho da tarefa.
+- Logo incluída na listagem e no seletor de plugins do Codex, nos metadados
+  do diretório oficial da Anthropic e na documentação do plugin.
 
 ## 0.24.1 — 2026-11-02
 

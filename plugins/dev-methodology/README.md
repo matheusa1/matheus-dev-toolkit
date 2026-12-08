@@ -1,4 +1,6 @@
-# dev-methodology
+# Dev Methodology
+
+<img src="./assets/logo.png" alt="Logo do Dev Methodology" width="128">
 
 Metodologia de desenvolvimento pessoal para Claude Code e Codex, inspirada no
 [Superpowers](https://github.com/obra/superpowers) (obra), mas ajustada
