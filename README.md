@@ -78,11 +78,11 @@ Para iniciar o fluxo, publique a tag `v1.0.0` no commit da `main` que
 introduziu a versão 1.0.0 em ambos os manifestos. A automação roda
 no próximo push à `main` ou por execução manual nessa branch.
 
-Configure o secret `RELEASE_PLEASE_TOKEN` com acesso de escrita a
-Contents, Issues e Pull requests para o CI rodar automaticamente
-nos PRs de release. Com o token padrão, o repositório precisa permitir
-que o GitHub Actions crie PRs e os checks aguardam aprovação na página
-do PR. [Permissões do token padrão no GitHub Actions](https://docs.github.com/en/actions/concepts/security/github_token)
+O workflow usa o `GITHUB_TOKEN` gerado pelo GitHub Actions. O
+repositório precisa ter a opção **Allow GitHub Actions to create and
+approve pull requests** habilitada. Nos PRs de release, alguém com
+acesso de escrita precisa clicar em **Approve workflows to run** para
+iniciar os checks. [Permissões do token padrão no GitHub Actions](https://docs.github.com/en/actions/concepts/security/github_token)
 
 ### Validar antes de subir
 
