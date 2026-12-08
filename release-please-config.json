@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "dev-methodology",
+      "include-component-in-tag": false,
+      "changelog-path": "plugins/dev-methodology/CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "plugins/dev-methodology/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugins/dev-methodology/.codex-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  }
+}

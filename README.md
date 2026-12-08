@@ -64,17 +64,31 @@ marketplace.
 
 ### Versionar
 
-O `plugin.json` fixa uma `version` (semver), e o Claude Code usa esse
-campo para saber se há atualização: **mudança sem subir a versão não
-chega a quem já tem o plugin instalado.** A cada mudança:
+O Release Please usa os Conventional Commits da `main` para propor
+a próxima versão em um PR. Use `fix` para correções, `feat` para
+funcionalidades e marque mudanças incompatíveis com `!` ou
+`BREAKING CHANGE`. Em merges com squash, mantenha esse padrão no
+título ou na mensagem do commit que entra na `main`.
 
-- Suba a versão em `plugins/dev-methodology/.claude-plugin/plugin.json`
-  **e** em `plugins/dev-methodology/.codex-plugin/plugin.json` (as duas
-  sempre iguais): patch para ajuste/correção de regra, minor para
-  skill/agent/etapa nova.
-- Registre a mudança em `plugins/dev-methodology/CHANGELOG.md`, no
-  README do plugin (quando muda o que ele faz) e no corpo do commit,
-  citando a versão nova.
+O Claude Code usa o campo `version` para saber se há atualização:
+**mudança sem subir a versão não chega a quem já tem o plugin
+instalado.** Commits como `docs`, `refactor` e `chore`, sozinhos, não
+geram release. Se a mudança altera o comportamento de uma skill, agent
+ou hook, use `fix` ou `feat`, mesmo que o arquivo seja Markdown.
+
+O PR de release atualiza a versão dos dois manifestos e o
+`plugins/dev-methodology/CHANGELOG.md`. Após o merge, a automação
+publica a tag e a GitHub Release correspondentes.
+
+Para iniciar o fluxo, publique a tag `v1.0.0` no commit da `main` que
+introduziu a versão 1.0.0 em ambos os manifestos. A automação roda
+no próximo push à `main` ou por execução manual nessa branch.
+
+O workflow usa o `GITHUB_TOKEN` gerado pelo GitHub Actions. O
+repositório precisa ter a opção **Allow GitHub Actions to create and
+approve pull requests** habilitada. Nos PRs de release, alguém com
+acesso de escrita precisa clicar em **Approve workflows to run** para
+iniciar os checks. [Permissões do token padrão no GitHub Actions](https://docs.github.com/en/actions/concepts/security/github_token)
 
 ### Validar antes de subir
 
@@ -93,7 +107,7 @@ Mudou uma regra do fluxo? Rode também as evals do plugin (ver
 
 ### Publicar uma mudança
 
-Mudanças entram na `main` por pull request. Depois do merge, em cada
+Depois do merge do PR de release, atualize o marketplace em cada
 máquina:
 
 ```bash

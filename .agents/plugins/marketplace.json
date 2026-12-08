@@ -1,6 +1,6 @@
 {
   "name": "matheus-toolkit",
-  "description": "Marketplace pessoal de plugins para o Codex CLI.",
+  "description": "Plugins para planejar, testar e revisar mudanças de código no Codex.",
   "interface": {
     "displayName": "Matheus Toolkit"
   },

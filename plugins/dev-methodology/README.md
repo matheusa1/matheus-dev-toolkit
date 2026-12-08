@@ -1,4 +1,6 @@
-# dev-methodology
+# Dev Methodology
+
+<img src="./assets/logo.png" alt="Logo do Dev Methodology" width="128">
 
 Metodologia de desenvolvimento pessoal para Claude Code e Codex, inspirada no
 [Superpowers](https://github.com/obra/superpowers) (obra), mas ajustada
@@ -170,10 +172,11 @@ recusada. Mude uma regra do fluxo → rode as evals antes do PR.
 
 ## Versões
 
-Histórico em [`CHANGELOG.md`](CHANGELOG.md), atualizado no mesmo commit
-que muda a versão. O CI (`.github/workflows/validate.yml` na raiz)
-valida o plugin, os JSON, a igualdade das versões Claude Code × Codex
-e a entrada do CHANGELOG.
+Histórico em [`CHANGELOG.md`](CHANGELOG.md), atualizado pelo Release
+Please no PR de release, junto com a versão. O CI
+(`.github/workflows/validate.yml` na raiz) valida o plugin, os JSON, a
+igualdade das versões entre Claude Code, Codex e
+`.release-please-manifest.json` e a entrada do CHANGELOG.
 
 ## Instalar
 

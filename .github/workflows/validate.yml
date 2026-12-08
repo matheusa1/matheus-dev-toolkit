@@ -31,16 +31,27 @@ jobs:
       - name: Validar marketplace e skills do Codex
         run: python3 scripts/validate-codex-plugin.py
 
-      - name: Versões Claude Code e Codex iguais e no CHANGELOG
+      - name: Validar versões dos manifestos e do changelog
         run: |
           dir=plugins/dev-methodology
-          claude_v=$(jq -r .version "$dir/.claude-plugin/plugin.json")
-          codex_v=$(jq -r .version "$dir/.codex-plugin/plugin.json")
+          claude_v=$(jq -er .version "$dir/.claude-plugin/plugin.json")
+          codex_v=$(jq -er .version "$dir/.codex-plugin/plugin.json")
           if [ "$claude_v" != "$codex_v" ]; then
             echo "Versões diferentes: Claude Code $claude_v, Codex $codex_v"
             exit 1
           fi
-          grep -q "^## $claude_v " "$dir/CHANGELOG.md" ||
+          release_v=$(jq -er '.["."]' .release-please-manifest.json)
+          if [ "$claude_v" != "$release_v" ]; then
+            echo "Versões diferentes: plugin $claude_v, Release Please $release_v"
+            exit 1
+          fi
+          awk -v version="$claude_v" '
+            /^###? / && ($2 == version || $2 == "[" version "]" || index($2, "[" version "](") == 1) {
+              found = 1
+              exit
+            }
+            END { exit !found }
+          ' "$dir/CHANGELOG.md" ||
             { echo "CHANGELOG.md sem a versão $claude_v"; exit 1; }
 
       - name: Skills pré-carregadas pelos agents existem
