@@ -70,6 +70,12 @@ funcionalidades e marque mudanças incompatíveis com `!` ou
 `BREAKING CHANGE`. Em merges com squash, mantenha esse padrão no
 título ou na mensagem do commit que entra na `main`.
 
+O Claude Code usa o campo `version` para saber se há atualização:
+**mudança sem subir a versão não chega a quem já tem o plugin
+instalado.** Commits como `docs`, `refactor` e `chore`, sozinhos, não
+geram release. Se a mudança altera o comportamento de uma skill, agent
+ou hook, use `fix` ou `feat`, mesmo que o arquivo seja Markdown.
+
 O PR de release atualiza a versão dos dois manifestos e o
 `plugins/dev-methodology/CHANGELOG.md`. Após o merge, a automação
 publica a tag e a GitHub Release correspondentes.
