@@ -105,7 +105,7 @@ juntos, numa rodada única, e não se repetem durante a execução.
   mensagem (`UserPromptSubmit`) para carregá-la se ainda não foi
   carregada. As duas notas também trazem a regra de commit, PR e MR
   sem atribuição de ferramenta. Um `PreToolUse` no Bash
-  (`hooks/block-attribution.sh`, só `sh` e `grep`) bloqueia `git
+  (`hooks/block-attribution.sh`, só `sh`, `sed` e `grep`) bloqueia `git
   commit`, `gh pr create|edit` e `glab mr create|update` que levem
   `Co-Authored-By`, `Claude-Session` ou "Generated with Claude Code",
   e devolve ao agente o motivo para refazer sem a atribuição. Mensagem

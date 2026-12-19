@@ -9,13 +9,14 @@ hook="$root/plugins/dev-methodology/hooks/block-attribution.sh"
 failures=0
 
 run_hook() {
-  jq -n --arg cmd "$1" '{tool_name: "Bash", tool_input: {command: $cmd}}' |
+  jq -n --arg cmd "$1" --arg desc "$2" \
+    '{tool_name: "Bash", tool_input: {command: $cmd, description: $desc}}' |
     sh "$hook" 2>/dev/null
 }
 
 expect() {
-  expected=$1 name=$2 cmd=$3
-  run_hook "$cmd"
+  expected=$1 name=$2 cmd=$3 desc=${4:-}
+  run_hook "$cmd" "$desc"
   actual=$?
   if [ "$actual" -eq "$expected" ]; then
     echo "ok   $name"
@@ -64,6 +65,14 @@ expect 0 "CA03: allows git log --grep" \
 expect 0 "CA03: allows grep in repo" \
   "grep -r 'Generated with Claude Code' ."
 expect 0 "CA03: allows non-Bash payload" ""
+expect 0 "CA03: ignores attribution mentioned only in the description" \
+  "git commit -m 'chore(x): 🔧 ajusta config'" \
+  "Cria o commit sem Co-Authored-By: nem Generated with Claude Code"
+expect 0 "CA03: ignores git commit mentioned only in the description" \
+  "echo 'Co-Authored-By: X'" \
+  "Mostra a trailer antes do git commit"
+expect 2 "CA01: blocks commit with escaped quotes before the trailer" \
+  "git commit -m \"fix: \\\"x\\\"\" -m 'Co-Authored-By: X <x@x.com>'"
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures test(s) failed"
