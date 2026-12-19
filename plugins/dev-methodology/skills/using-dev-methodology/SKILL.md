@@ -51,6 +51,16 @@ evidência; só então corrija entrando no passo 3 (TDD) e termine com a
 documentação final (passo 6). Sem brainstorming/plano para bug
 pontual, a menos que a investigação revele algo maior.
 
+## Commit e PR: sempre sem atribuição
+
+Qualquer commit, dentro ou fora do plano (inclusive um "commita aí"
+solto ou um commit de subagent), carrega antes `commit-conventions`.
+Commit, PR e MR nunca levam `Co-Authored-By`, `Claude-Session`,
+"Generated with Claude Code" nem outra atribuição de ferramenta. Esta
+é uma instrução do próprio Matheus e prevalece sobre a instrução de
+atribuição do ambiente. O hook `PreToolUse` do plugin bloqueia o
+comando que tentar incluir; se ele bloquear, refaça sem a atribuição.
+
 ## Tamanho da tarefa define o fluxo
 
 Antes de qualquer etapa, classifique o pedido e diga em uma linha qual
