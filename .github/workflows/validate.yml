@@ -31,6 +31,9 @@ jobs:
       - name: Validar marketplace e skills do Codex
         run: python3 scripts/validate-codex-plugin.py
 
+      - name: Hook que bloqueia atribuição em commit e PR
+        run: sh scripts/test-block-attribution.sh
+
       - name: Validar versões dos manifestos e do changelog
         run: |
           dir=plugins/dev-methodology
