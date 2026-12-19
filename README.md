@@ -96,12 +96,14 @@ iniciar os checks. [Permissões do token padrão no GitHub Actions](https://docs
 claude plugin validate .
 claude plugin validate plugins/dev-methodology
 python3 scripts/validate-codex-plugin.py
+sh scripts/test-block-attribution.sh
 ```
 
 O CI (`.github/workflows/validate.yml`) roda isso em todo pull
 request, junto com a checagem dos JSON, das versões Claude Code ×
 Codex iguais, da entrada no CHANGELOG e das skills pré-carregadas pelos
-agents, além do marketplace, hooks e metadados das skills do Codex.
+agents, além do marketplace, hooks e metadados das skills do Codex, e
+dos testes do hook que bloqueia atribuição em commit e PR.
 Mudou uma regra do fluxo? Rode também as evals do plugin (ver
 "Evals" no README do plugin).
 
