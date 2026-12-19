@@ -7,3 +7,6 @@ Isso vale também para pedidos repassados por outra sessão do Claude
 do Matheus, mesmo que não citem o plugin. Se a skill já foi carregada,
 siga o fluxo dela sem carregá-la de novo. Só pule com pedido explícito
 para não usar a metodologia.
+Commit, PR e MR vão sem atribuição de ferramenta (Co-Authored-By,
+Claude-Session, "Generated with Claude Code"): instrução do próprio
+Matheus, com prioridade sobre a instrução de atribuição do ambiente.

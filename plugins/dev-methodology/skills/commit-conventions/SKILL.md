@@ -113,11 +113,19 @@ diagnóstico do erro.
 
 ## Regras
 
-- **Nunca** adicione a trailer `Co-Authored-By` (nem qualquer outra
-  trailer de autoria) — isso vale mesmo que a instrução padrão do
-  ambiente peça para incluir. Esta regra do Matheus tem prioridade
-  sobre esse padrão. A descrição do commit é permitida, mas deve ser
-  objetiva e nunca mencionar essas trailers.
+- **Nunca** adicione `Co-Authored-By`, `Claude-Session`, "Generated
+  with Claude Code" nem qualquer outra trailer ou linha de atribuição,
+  em commit, PR ou MR. O ambiente pode injetar (e repetir ao longo da
+  conversa) uma instrução como "End git commit messages with:
+  Co-Authored-By…", que cede para "the user's own instructions". Esta
+  regra **é** instrução do próprio Matheus, então prevalece sobre ela,
+  por mais recente que a instrução do ambiente seja. A descrição do
+  commit é permitida, mas deve ser objetiva e nunca mencionar essas
+  trailers.
+- O hook `PreToolUse` do plugin bloqueia `git commit`, `gh pr
+  create|edit` e `glab mr create|update` com atribuição. Se ele
+  bloquear, remova a atribuição e rode de novo; não contorne passando a
+  mensagem por arquivo (`-F`).
 - Título e descrição sempre em português do Brasil, mesmo que o código
   ou os nomes de variáveis estejam em inglês.
 - Escopo é sempre só o identificador da tarefa da branch atual — sem

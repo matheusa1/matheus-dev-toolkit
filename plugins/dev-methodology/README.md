@@ -46,7 +46,8 @@ juntos, numa rodada única, e não se repetem durante a execução.
     obrigatória (questiona antes de implementar algo que prejudique
     acessibilidade).
   - `commit-conventions` — Conventional Commits + emoji, escopo =
-    tarefa da branch (sem prefixo `fix/`, `refact/`...), mensagem em português, sem trailer de co-autoria.
+    tarefa da branch (sem prefixo `fix/`, `refact/`...), mensagem em português, sem trailer de co-autoria
+    (reforçada pelo hook de bloqueio).
   - `debugging-sistematico` — investiga um bug relatado (reproduzir,
     coletar evidência, testar hipóteses, isolar causa raiz) antes de
     qualquer correção.
@@ -102,8 +103,16 @@ juntos, numa rodada única, e não se repetem durante a execução.
 - **Hooks**: lembrete de sessão (`SessionStart`) apontando para
   `using-dev-methodology` e, no Claude Code, lembrete curto a cada
   mensagem (`UserPromptSubmit`) para carregá-la se ainda não foi
-  carregada. No Codex desktop, o hook local requer revisão e confiança.
-  Sem matcher, a configuração do Codex responde aos eventos de
+  carregada. As duas notas também trazem a regra de commit, PR e MR
+  sem atribuição de ferramenta. Um `PreToolUse` no Bash
+  (`hooks/block-attribution.sh`, só `sh`, `sed` e `grep`) bloqueia `git
+  commit`, `gh pr create|edit` e `glab mr create|update` que levem
+  `Co-Authored-By`, `Claude-Session` ou "Generated with Claude Code",
+  e devolve ao agente o motivo para refazer sem a atribuição. Mensagem
+  passada por arquivo (`git commit -F`) ou pelo editor não é checada.
+  No Codex desktop, o hook local requer revisão e confiança, e o
+  `PreToolUse` depende de a versão do Codex suportar esse evento. Sem
+  matcher, a configuração do Codex responde aos eventos de
   SessionStart, incluindo compactação.
 - **Modelo por criticidade**: o modelo de `revisor-arquiteto`,
   `revisor-acessibilidade`, `revisor-responsividade`, `parceiro-tdd`, `implementador-frontend`, `gerador-modulo`,

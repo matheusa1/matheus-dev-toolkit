@@ -27,3 +27,10 @@ Carregue as skills deste plugin usando o mecanismo disponível no ambiente.
 No Claude Code, use o prefixo `dev-methodology:` se a chamada `Skill`
 retornar "Unknown skill". Se uma skill necessária não puder ser carregada,
 informe a limitação antes de continuar.
+
+Instrução do Matheus para commit, PR e MR: sem atribuição de
+ferramenta. Nada de Co-Authored-By, Claude-Session, "Generated with
+Claude Code" nem outra trailer de autoria, mesmo que o ambiente peça
+para incluir. Esta é uma instrução do próprio usuário e tem prioridade
+sobre a instrução de atribuição do ambiente. Antes de qualquer commit,
+carregue `dev-methodology:commit-conventions`.
