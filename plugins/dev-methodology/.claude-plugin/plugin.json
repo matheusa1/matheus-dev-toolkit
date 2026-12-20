@@ -2,7 +2,7 @@
   "name": "dev-methodology",
   "displayName": "Dev Methodology",
   "description": "Do requisito à entrega. Especifique funcionalidades, derive casos de teste dos critérios de aceite, implemente com TDD e revise o código antes de documentar a entrega. O fluxo se adapta ao tamanho da tarefa e inclui investigação de bugs.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "./assets/logo.png",
   "documentationUrl": "https://github.com/matheusa1/matheus-dev-toolkit/tree/main/plugins/dev-methodology#readme",
   "author": {

@@ -1,6 +1,6 @@
 {
   "name": "dev-methodology",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Do requisito à entrega. Especifique funcionalidades, derive casos de teste dos critérios de aceite, implemente com TDD e revise o código antes de documentar a entrega. O fluxo se adapta ao tamanho da tarefa e inclui investigação de bugs.",
   "author": {
     "name": "Matheus"
@@ -13,7 +13,13 @@
     "longDescription": "Conduza mudanças de código da ideia à entrega com um fluxo que se adapta ao tamanho da tarefa. Vá direto ao código em ajustes triviais. Em mudanças maiores, defina critérios de aceite, derive casos de teste, planeje a implementação, use TDD para a lógica de negócio, revise o diff e documente a entrega. Para bugs, reproduza o problema e confirme a causa raiz antes de corrigir.",
     "developerName": "Matheus",
     "category": "Development Workflows",
-    "capabilities": ["Especificação e planejamento", "Casos de teste e TDD", "Investigação de bugs", "Revisão de código", "Documentação da entrega"],
+    "capabilities": [
+      "Especificação e planejamento",
+      "Casos de teste e TDD",
+      "Investigação de bugs",
+      "Revisão de código",
+      "Documentação da entrega"
+    ],
     "websiteURL": "https://github.com/matheusa1/matheus-dev-toolkit/tree/main/plugins/dev-methodology#readme",
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
