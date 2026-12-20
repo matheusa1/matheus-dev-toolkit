@@ -5,6 +5,15 @@ duas manifests (`.claude-plugin/plugin.json` e
 `.codex-plugin/plugin.json`), que sobem sempre juntas. O Release Please
 atualiza este arquivo e os manifestos no PR de release.
 
+## [1.0.1](https://github.com/matheusa1/matheus-dev-toolkit/compare/v1.0.0...v1.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **commit-convencoes:** 🐛 bloqueia commit e PR com trailer de atribuição ([5888719](https://github.com/matheusa1/matheus-dev-toolkit/commit/588871965e003dc0e295ec0dbcb2e4f183a479b0))
+* **commit-convencoes:** 🐛 checa só o comando ao procurar atribuição ([106aba1](https://github.com/matheusa1/matheus-dev-toolkit/commit/106aba13f80ea042729d8b32554716d5248a1da8))
+* **commit-convencoes:** 🐛 reforça em todo prompt que commit e PR vão sem atribuição ([2feebbf](https://github.com/matheusa1/matheus-dev-toolkit/commit/2feebbf97bdc5aa9885f563d1ae043365b1d8134))
+
 ## 1.0.0 — 2026-12-08
 
 - Primeira versão estável do Dev Methodology para Claude Code e Codex.
