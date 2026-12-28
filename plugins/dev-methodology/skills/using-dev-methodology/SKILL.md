@@ -244,11 +244,16 @@ Criticidade incerta = média.
 
 Checklist mínimo ao disparar subagent fora do Claude Code (Codex e AGY):
 
-- **Roteiro do agent**: conteúdo ou caminho de `agents/<nome>.md`.
+- **Roteiro do agent e localização do plugin**: passe o caminho
+  resolvível de `agents/<nome>.md`. Se colar o conteúdo do roteiro no
+  prompt em vez do caminho, inclua também a raiz instalada do plugin
+  sempre que o subagent precisar ler skills sob demanda (incluindo
+  skills condicionais, como `convencoes-frontend` no
+  `revisor-arquiteto`).
 - **Skills do frontmatter**: todas as skills listadas em `skills:` do
-  agent (injetadas no prompt ou com orientação para o subagent
-  carregá-las antes de agir; cada `agents/*.md` também as lista no
-  início do corpo).
+  agent — injetadas diretamente no prompt ou carregadas pelo subagent
+  antes de agir a partir de um caminho resolvível do plugin/catálogo de
+  skills (cada `agents/*.md` também as lista no início do corpo).
 - **`CAxx` aplicáveis**: texto completo dos critérios de aceitação,
   regras de negócio, restrições técnicas e decisões combinadas na
   conversa relevantes para a tarefa.

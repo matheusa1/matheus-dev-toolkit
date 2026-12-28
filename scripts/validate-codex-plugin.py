@@ -36,17 +36,37 @@ for agent in agents:
     parts = content.split('---', 2)
     assert len(parts) == 3 and not parts[0].strip(), f'{agent}: missing front matter'
     frontmatter, body = parts[1], parts[2].lstrip()
+    has_skills = False
     in_skills = False
     declared_skills = []
     for line in frontmatter.splitlines():
-        if line.strip() == 'skills:':
-            in_skills = True
-            continue
+        stripped = line.strip()
         if in_skills:
-            if line.startswith('  - '):
-                declared_skills.append(line[4:].strip())
-            elif line.strip() and not line.startswith((' ', '\t')):
-                in_skills = False
+            if not stripped:
+                continue
+            if line.startswith((' ', '\t', '-')):
+                assert line.startswith('  - '), (
+                    f'{agent}: unsupported skills item format: {line!r}'
+                )
+                item = line[4:].strip()
+                assert item and not item.startswith(('[', '{', '-', '#', '"', "'")), (
+                    f'{agent}: invalid skill entry: {line!r}'
+                )
+                declared_skills.append(item)
+                continue
+            in_skills = False
+        if not line.startswith((' ', '\t')) and (
+            stripped.startswith('skills:')
+            or (stripped.startswith('skills') and stripped[6:].lstrip().startswith(':'))
+        ):
+            assert not has_skills, f'{agent}: duplicate skills field'
+            assert stripped == 'skills:', (
+                f'{agent}: skills must use a multi-line YAML block list (skills:\\n  - <name>)'
+            )
+            has_skills = True
+            in_skills = True
+    if has_skills:
+        assert declared_skills, f'{agent}: empty skills list'
     first_paragraph = body.split('\n\n', 1)[0]
     for skill_name in declared_skills:
         assert (skills / skill_name / 'SKILL.md').is_file(), f'{agent}: missing skill {skill_name}'
