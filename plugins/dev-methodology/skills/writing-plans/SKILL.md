@@ -105,10 +105,10 @@ por tarefa, ou poucos ciclos).
      O conteúdo é exatamente essa única linha `*` — **não** adicione
      `!.gitignore` nem qualquer outra exceção: o próprio `.gitignore`
      também deve ficar fora do versionamento, junto com os planos.
-   - Este arquivo é a fonte de verdade do plano durante toda a
-     implementação — as ferramentas de progresso disponíveis espelham
-     esse checklist, mas o arquivo é o que sobrevive a uma
-     compactação de contexto ou a uma nova sessão.
+   - Este arquivo é a fonte de verdade do plano e das decisões de
+     execução durante toda a implementação — as ferramentas de
+     progresso disponíveis espelham esse checklist, mas o arquivo é o
+     que sobrevive a uma compactação de contexto ou a uma nova sessão.
 
    - **Tarefa pequena**: o mesmo arquivo já começa com a seção
      `## Spec` escrita pelo `brainstorming`; acrescente o checklist
@@ -123,6 +123,35 @@ por tarefa, ou poucos ciclos).
    `dev-methodology:using-dev-methodology` → "Perguntas: uma rodada
    só" (carregue-a se ainda não estiver nesta sessão). Depois dessa
    rodada, execute o plano sem novas perguntas de processo.
+
+8. **Persista as decisões no topo do arquivo de plano** logo após a
+   confirmação da rodada única, antes de iniciar a primeira tarefa.
+   Adicione um cabeçalho curto no topo de
+   `docs/planos/AAAA-MM-DD-nome-tarefa.md` (logo após o título `# ...`,
+   se houver, e acima de `## Spec` na tarefa pequena ou de
+   `## Restrições técnicas`/checklist na tarefa grande):
+
+   ```markdown
+   ## Decisões de execução
+
+   - **Execução**: `subagents` | `inline`
+   - **Commit**: `por tarefa` | `sem commit`
+   - **Conformidade**: `revisor-conformidade` | `inline`
+   - **Branch base**: `<branch>`
+   ```
+
+   - Na tarefa pequena, preencha `Conformidade` como `inline` (não
+     entra na rodada única, mas fica explícito para a retomada).
+   - `Branch base` registra a branch de referência de onde a entrega
+     saiu (ex.: `main`, `develop`), usada depois nos comandos de diff
+     da branch (`regras-de-codigo`).
+   - Se o Matheus alterar alguma preferência no meio do plano,
+     atualize esse cabeçalho no arquivo antes de seguir.
+   - **Ao retomar um plano existente** (após compactação de contexto ou
+     em outra sessão), leia esse cabeçalho junto com o checklist e
+     reutilize as decisões já registradas sem repetir a rodada única
+     (ver "Persistência e retomada" em
+     `dev-methodology:using-dev-methodology`).
 
 ## Regras
 

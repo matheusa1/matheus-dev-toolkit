@@ -94,7 +94,8 @@ confirmada normalmente é trivial ou pequeno.
 2. **Plano** → `writing-plans`. Checklist com tags `[P<n>]`,
    criticidade e arquivos de cada tarefa, salvo em
    `docs/planos/AAAA-MM-DD-nome-tarefa.md`, pede confirmação com a
-   rodada única de perguntas (ver "Perguntas: uma rodada só").
+   rodada única de perguntas e persiste as respostas no topo do
+   arquivo de plano (ver "Perguntas: uma rodada só").
 3. **Para cada tarefa do plano**:
    a. **Tela/componente de apresentação** (`components/`, `pages/`,
       JSX que só renderiza) → `convencoes-frontend` (inline ou agent
@@ -164,6 +165,25 @@ Regras:
   agent na primeira vez que forem necessárias, e a resposta vale para
   o resto da conversa.
 - `brainstorming` é sempre inline.
+
+### Persistência e retomada
+
+As respostas da rodada única não devem ficar só na memória da conversa:
+
+- **Persistir ao confirmar**: logo após a confirmação da rodada única,
+  grave no topo de `docs/planos/AAAA-MM-DD-nome-tarefa.md` o cabeçalho
+  curto `## Decisões de execução` com `Execução`, `Commit`,
+  `Conformidade` e `Branch base` (formato em `writing-plans`). Se o
+  Matheus mudar alguma preferência durante a execução, atualize o
+  cabeçalho no arquivo.
+- **Ler ao retomar**: ao continuar um plano existente após compactação
+  de contexto ou em outra sessão, leia esse cabeçalho (junto com o
+  checklist) antes de qualquer ação e siga as decisões registradas
+  **sem perguntar novamente**.
+- **Lacuna ou override**: só pergunte os campos ausentes se o plano
+  existente não tiver o cabeçalho ou estiver incompleto; se o Matheus
+  informar uma preferência diferente na retomada, atualize o cabeçalho
+  e aplique o novo valor.
 
 ## Documentação final
 
@@ -255,6 +275,9 @@ saída de ferramenta:
 
 - Tarefa trivial → direto ao ponto (ver "Tamanho da tarefa").
 - Spec/plano já dados pelo Matheus → confirme e siga, sem refazer.
+- Retomada de plano existente em `docs/planos/` → leia o cabeçalho
+  `## Decisões de execução` e o checklist, e siga do próximo item
+  pendente sem repetir a rodada única.
 - Pedido explícito para pular uma etapa → respeite naquela tarefa.
 
 ## Progresso na interface
