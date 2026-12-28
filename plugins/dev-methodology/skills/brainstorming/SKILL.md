@@ -119,12 +119,12 @@ tarefa" em `using-dev-methodology`), não crie arquivo em
   para spec + casos de teste + plano.
 - **Puramente interna** (ex.: refactor localizado, ajuste de
   infraestrutura/configuração ou otimização sem mudança de
-  comportamento observável de API ou tela): dispense `casos-de-teste`
-  e siga direto para `writing-plans`, que acrescenta o checklist no
-  mesmo arquivo e faz **uma** confirmação para spec + plano (testes
-  automatizados + `code-review-gate` + conformidade inline bastam como
-  validação). Na dúvida se há mudança observável de API ou UI, gere os
-  casos de teste.
+  comportamento observável de API ou tela): salvo pedido explícito do
+  Matheus, dispense `casos-de-teste` e siga direto para `writing-plans`,
+  que acrescenta o checklist no mesmo arquivo e faz **uma** confirmação
+  para spec + plano (testes automatizados + `code-review-gate` +
+  conformidade inline bastam como validação). Na dúvida se há mudança
+  observável de API ou UI, gere os casos de teste.
 
 ## Regras
 
@@ -134,8 +134,10 @@ tarefa" em `using-dev-methodology`), não crie arquivo em
 - Se o pedido já é uma spec completa (o Matheus já detalhou tudo),
   resuma de volta em 3-4 linhas para confirmar entendimento, salve o
   arquivo da mesma forma (convertido para o formato acima, se ele veio
-  em outro), gere os casos de teste (`casos-de-teste`) e só então siga
-  para o plano, sem reabrir perguntas já respondidas.
+  em outro), gere os casos de teste (`casos-de-teste`) quando o
+  tamanho/comportamento exigir (dispensado no fluxo automático de
+  tarefa pequena puramente interna, salvo pedido explícito) e só então
+  siga para o plano, sem reabrir perguntas já respondidas.
 - Se a spec mudar depois de confirmada (novo requisito descoberto
   durante o plano ou a implementação), atualize o mesmo arquivo em vez
   de criar um segundo — a spec em disco deve refletir a versão vigente.

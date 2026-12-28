@@ -18,12 +18,13 @@ fictício) — use a estrutura, não o domínio.
 - **Obrigatório**: toda tarefa **grande**, toda tarefa **pequena com
   mudança de comportamento observável (API ou UI)**, ou quando o
   Matheus pedir explicitamente.
-- **Dispensado**: tarefa **pequena puramente interna** (ex.: refactor
-  localizado, ajuste de infraestrutura/configuração ou otimização sem
-  mudança de comportamento observável de API ou tela). Nesses casos,
-  não crie arquivo em `docs/casos-teste/` nem execute
-  `executor-casos-teste` — testes automatizados + `code-review-gate` +
-  conformidade inline são validação suficiente.
+- **Dispensado no fluxo automático**: tarefa **pequena puramente
+  interna** (ex.: refactor localizado, ajuste de
+  infraestrutura/configuração ou otimização sem mudança de
+  comportamento observável de API ou tela). Nesses casos, salvo pedido
+  explícito do Matheus, não crie arquivo em `docs/casos-teste/` nem
+  execute `executor-casos-teste` — testes automatizados +
+  `code-review-gate` + conformidade inline são validação suficiente.
 - Na dúvida se uma tarefa pequena altera comportamento observável de
   API ou UI, gere os casos de teste.
 
@@ -43,7 +44,7 @@ fictício) — use a estrutura, não o domínio.
 ## Processo
 
 1. Leia a spec salva (`docs/especificacao/…` ou a seção `## Spec` do
-   plano, na tarefa pequena com mudança observável de API ou UI).
+   plano, na tarefa pequena).
 2. Agrupe CAs que se testam no mesmo roteiro em um CT (ex: exibir +
    selecionar). Cada CA precisa estar em **pelo menos um** CT; um CA
    pode estar em vários.

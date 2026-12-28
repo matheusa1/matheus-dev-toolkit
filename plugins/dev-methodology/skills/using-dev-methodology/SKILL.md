@@ -83,8 +83,12 @@ reclassificar a qualquer momento.
 
 Na dúvida entre dois tamanhos, escolha o maior. Na dúvida se uma tarefa
 pequena altera comportamento observável de API ou UI, trate como mudança
-observável (gere e execute os casos de teste). Bug com causa raiz
-confirmada normalmente é trivial ou pequeno.
+observável (gere e execute os casos de teste). Se uma tarefa pequena
+inicialmente puramente interna for reclassificada — ou passar a alterar
+comportamento observável de API ou UI durante o trabalho —, atualize a
+spec, gere os casos de teste (`casos-de-teste`) a partir dela, ajuste os
+`CAxx`/`CTxx` no plano e execute o passo 5b antes de concluir. Bug com
+causa raiz confirmada normalmente é trivial ou pequeno.
 
 ## Ordem do fluxo (tarefa grande)
 
@@ -122,10 +126,15 @@ confirmada normalmente é trivial ou pequeno.
    `revisor-conformidade`, recomendado). Feature pronta só sem crítico.
    5b. **Execução dos casos de teste** → agent `executor-casos-teste`
       (quando a delegação não estiver disponível ou autorizada: inline,
-      seguindo o mesmo roteiro do agent), sempre em tarefa grande e em
+      seguindo o mesmo roteiro do agent), sempre em tarefa grande, em
       tarefa pequena com mudança de comportamento observável (API ou
-      UI), depois da conformidade sem crítico. Dispensada em tarefa
-      pequena puramente interna (sem arquivo em `docs/casos-teste/`).
+      UI) ou sob pedido explícito do Matheus, depois da conformidade sem
+      crítico. Dispensada no fluxo automático de tarefa pequena
+      puramente interna (sem arquivo em `docs/casos-teste/`). Se a
+      tarefa inicialmente interna for reclassificada para observável (ou
+      passar a exigir CTs), atualize a spec, gere `docs/casos-teste/` a
+      partir dela, ajuste os `CAxx`/`CTxx` do plano, conclua a
+      conformidade e passe o arquivo gerado ao `executor-casos-teste`.
       CT que falhou = divergência: corrija (volta ao passo 3) ou, se o
       Matheus aceitar o comportamento, atualize a spec, refaça os casos
       afetados só a partir dela, ajuste no plano os `CAxx` de cada
