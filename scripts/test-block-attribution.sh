@@ -196,6 +196,8 @@ expect_agy allow "CA03: allows cat literal heredoc containing git commit example
   "cat <<'EOF' > docs/example.md${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'${nl}EOF"
 expect_agy deny "CA01: blocks real commit after cat literal heredoc" \
   "cat <<-EOF > /tmp/note.md${nl}	git commit -m 'exemplo'${nl}	EOF${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
+expect_agy deny "CA01: blocks commit after shell comment mentioning <<EOF" \
+  "# exemplo de heredoc <<EOF${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy allow "CA03: allows rg pipeline mentioning git commit and attribution" \
   "rg 'git commit' docs/ | grep 'Co-Authored-By:'"
 expect_agy allow "CA03: allows echo mentioning git commit and attribution" \

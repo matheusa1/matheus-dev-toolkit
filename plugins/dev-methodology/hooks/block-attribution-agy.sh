@@ -103,6 +103,14 @@ def strip_continuations_and_heredocs(command_line: str) -> str:
             i += 1
             continue
 
+        if ch == "#" and (i == 0 or command_line[i - 1] in " \t\r\n;&|()<>"):
+            nl = command_line.find("\n", i)
+            if nl == -1:
+                i = n
+            else:
+                i = nl
+            continue
+
         if ch == "<" and i + 1 < n and command_line[i + 1] == "<":
             if i + 2 < n and command_line[i + 2] == "<":
                 out.append("<<<")
