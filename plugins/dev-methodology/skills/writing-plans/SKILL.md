@@ -134,7 +134,11 @@ por tarefa, ou poucos ciclos).
   silenciosamente — no arquivo em `docs/planos/` e nas tasks, não só
   na conversa.
 - Marque cada tarefa como concluída somente depois que o code review
-  da tarefa (`code-review-gate`) não tiver mais problemas críticos.
+  da tarefa (`code-review-gate`) não tiver mais problemas críticos —
+  ou, após escalonamento pelo circuit breaker, quando o Matheus
+  aceitar explicitamente o crítico específico e essa decisão estiver
+  registrada no plano (autorizar nova rodada mantém a tarefa bloqueada
+  até a nova revisão).
 - Na dúvida se duas tarefas podem ser paralelas, não marque — trate
   como sequencial. Conflito de merge custa mais caro que rodar em
   série.
@@ -150,7 +154,9 @@ informe o progresso na conversa.
   plano.
 - Ao começar uma tarefa, marque-a como em andamento antes de escrever
   qualquer código.
-- Ao terminar uma tarefa (TDD completo + code review sem críticos),
+- Ao terminar uma tarefa (TDD completo + code review sem críticos ou
+  com crítico específico explicitamente aceito pelo Matheus e
+  registrado no plano — nunca enquanto houver nova rodada pendente),
   marque-a como concluída imediatamente — não acumule várias tarefas
   prontas para marcar todas de uma vez no final.
 - Se o plano mudar durante a execução (nova tarefa, tarefa quebrada em

@@ -199,10 +199,16 @@ ping-pong em código legado ou requisitos com trade-offs:
   - Se ele **autorizar nova rodada** com direção explícita, o gate
     **continua bloqueado** até corrigir e reavaliar (o contador
     reinicia para aquela direção).
-  - Só considere o gate liberado/tarefa concluída com pendência quando
-    o Matheus **aceitar explicitamente o crítico ou divergência
-    específica**, registrando a decisão no plano (ou na spec/CT,
-    conforme o caso).
+  - No **`code-review-gate`** (e na conformidade quando for trade-off
+    aceito sem divergência em CT), só considere o gate liberado/tarefa
+    concluída com pendência quando o Matheus **aceitar explicitamente o
+    crítico específico**, registrando a decisão no plano (ou na spec,
+    se for decisão de escopo).
+  - No **`executor-casos-teste` (passo 5b)**, aceitar o comportamento
+    divergente **não libera o gate imediatamente**: inicia o fluxo do
+    passo 5b (atualizar a spec, refazer os CTs afetados, ajustar os
+    `CAxx` no plano, repetir a conformidade e re-executar os CTs; o
+    contador reinicia para essa nova validação).
 
 ## Documentação final
 
