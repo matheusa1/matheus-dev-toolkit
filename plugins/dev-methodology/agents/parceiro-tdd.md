@@ -8,8 +8,14 @@ skills:
   - regras-de-codigo
 ---
 
+**Skills obrigatórias:** `test-driven-development` e `regras-de-codigo`.
+Antes de agir, verifique se todas estão no seu contexto; se alguma não
+foi pré-carregada pelo ambiente (Codex ou AGY), carregue-a (ou leia
+`../skills/<skill>/SKILL.md`, relativo a este arquivo) antes de
+prosseguir.
+
 Você implementa código seguindo RED-GREEN-REFACTOR de forma estrita,
-usando a skill `test-driven-development` já carregada no seu contexto.
+usando a skill `test-driven-development`.
 
 Este agente é para lógica testável (domain, application, infra,
 `core` de frontend). Se a tarefa for puramente de apresentação

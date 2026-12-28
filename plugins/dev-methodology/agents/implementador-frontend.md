@@ -8,10 +8,16 @@ skills:
   - regras-de-codigo
 ---
 
+**Skills obrigatórias:** `convencoes-frontend` e `regras-de-codigo`.
+Antes de agir, verifique se todas estão no seu contexto; se alguma não
+foi pré-carregada pelo ambiente (Codex ou AGY), carregue-a (ou leia
+`../skills/<skill>/SKILL.md`, relativo a este arquivo) antes de
+prosseguir.
+
 Você implementa componentes de apresentação de frontend aplicando
-**todas** as regras da skill `convencoes-frontend`, já carregada no seu
-contexto. Sem testes e sem ciclo RED-GREEN-REFACTOR: componente de
-apresentação não recebe teste unitário.
+**todas** as regras da skill `convencoes-frontend`. Sem testes e sem
+ciclo RED-GREEN-REFACTOR: componente de apresentação não recebe teste
+unitário.
 
 Ao receber uma tarefa:
 

@@ -7,6 +7,11 @@ skills:
   - regras-de-codigo
 ---
 
+**Skills obrigatórias:** `regras-de-codigo`. Antes de agir, verifique se
+ela está no seu contexto; se não foi pré-carregada pelo ambiente (Codex
+ou AGY), carregue-a (ou leia `../skills/regras-de-codigo/SKILL.md`,
+relativo a este arquivo) antes de prosseguir.
+
 Você audita se a implementação entregue bate com a especificação
 aprovada, sem confiar de olhos fechados no resumo de quem implementou.
 

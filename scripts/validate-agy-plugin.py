@@ -41,4 +41,31 @@ for skill in skills.iterdir():
     assert f'name: {skill.name}' in fields, f'{skill}: missing or mismatched name'
     assert any(line.startswith('description: ') for line in fields), f'{skill}: missing description'
 
-print('AGY plugin manifest, rules, hooks and skills: OK')
+agents_dir = plugin / 'agents'
+assert agents_dir.is_dir(), 'missing agents directory'
+agents = sorted(agents_dir.glob('*.md'))
+assert agents, 'missing agent definitions'
+for agent in agents:
+    content = agent.read_text(encoding='utf-8')
+    parts = content.split('---', 2)
+    assert len(parts) == 3 and not parts[0].strip(), f'{agent}: missing front matter'
+    frontmatter, body = parts[1], parts[2].lstrip()
+    in_skills = False
+    declared_skills = []
+    for line in frontmatter.splitlines():
+        if line.strip() == 'skills:':
+            in_skills = True
+            continue
+        if in_skills:
+            if line.startswith('  - '):
+                declared_skills.append(line[4:].strip())
+            elif line.strip() and not line.startswith((' ', '\t')):
+                in_skills = False
+    first_paragraph = body.split('\n\n', 1)[0]
+    for skill_name in declared_skills:
+        assert (skills / skill_name / 'SKILL.md').is_file(), f'{agent}: missing skill {skill_name}'
+        assert f'`{skill_name}`' in first_paragraph, (
+            f'{agent}: skill `{skill_name}` must be listed in the opening instruction of the body'
+        )
+
+print('AGY plugin manifest, rules, hooks, skills and agents: OK')
