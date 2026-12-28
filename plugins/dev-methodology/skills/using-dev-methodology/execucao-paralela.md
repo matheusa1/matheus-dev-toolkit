@@ -78,4 +78,6 @@ Depois de integrar o grupo inteiro, rode no diretório principal:
   imports entre tarefas implementadas em paralelo.
 
 Só avance para tarefas dependentes do grupo quando essas verificações
-passarem.
+passarem. Se o typecheck/build falhar em um consumidor existente por
+mudança de contrato do grupo, preserve compatibilidade ou ajuste o
+agrupamento no plano antes de liberar as tarefas dependentes.
