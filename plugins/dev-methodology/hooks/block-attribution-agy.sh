@@ -55,6 +55,7 @@ def strip_continuations_and_heredocs(command_line: str) -> str:
     n = len(command_line)
     in_single = False
     in_double = False
+    at_word_start = True
     pending_heredocs: list[tuple[str, bool]] = []
 
     while i < n:
@@ -88,22 +89,25 @@ def strip_continuations_and_heredocs(command_line: str) -> str:
                 continue
             out.append(ch)
             out.append(command_line[i + 1])
+            at_word_start = False
             i += 2
             continue
 
         if ch == "\x27":
             in_single = True
+            at_word_start = False
             out.append(ch)
             i += 1
             continue
 
         if ch == "\"":
             in_double = True
+            at_word_start = False
             out.append(ch)
             i += 1
             continue
 
-        if ch == "#" and (i == 0 or command_line[i - 1] in " \t\r\n;&|()<>"):
+        if ch == "#" and at_word_start:
             nl = command_line.find("\n", i)
             if nl == -1:
                 i = n
@@ -114,6 +118,7 @@ def strip_continuations_and_heredocs(command_line: str) -> str:
         if ch == "<" and i + 1 < n and command_line[i + 1] == "<":
             if i + 2 < n and command_line[i + 2] == "<":
                 out.append("<<<")
+                at_word_start = True
                 i += 3
                 continue
             j = i + 2
@@ -143,11 +148,13 @@ def strip_continuations_and_heredocs(command_line: str) -> str:
             if delim_chars:
                 pending_heredocs.append(("".join(delim_chars), strip_tabs))
             out.append(" ")
+            at_word_start = True
             i = j
             continue
 
         if ch == "\n":
             out.append("\n")
+            at_word_start = True
             i += 1
             if pending_heredocs:
                 for delim, strip_tabs in pending_heredocs:
@@ -166,6 +173,7 @@ def strip_continuations_and_heredocs(command_line: str) -> str:
             continue
 
         out.append(ch)
+        at_word_start = ch in " \t\r;&|()<>"
         i += 1
 
     return "".join(out)
