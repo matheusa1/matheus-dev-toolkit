@@ -1,7 +1,7 @@
 ---
 name: gerador-modulo
 description: Gera o esqueleto de um módulo novo seguindo Clean Architecture + DDD (domain/application/infra), convenções T/I/E e injeção de dependência com Inversify. Use ao criar um módulo ou feature nova em um projeto TypeScript.
-tools: Read, Write, Bash, Grep, Glob
+tools: [Read, Write, Bash, Grep, Glob]
 model: inherit
 skills:
   - clean-architecture-scaffold

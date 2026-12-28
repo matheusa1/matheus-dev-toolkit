@@ -1,7 +1,7 @@
 ---
 name: parceiro-tdd
 description: Implementa uma tarefa específica do plano seguindo RED-GREEN-REFACTOR de forma disciplinada, um passo de cada vez. Use quando quiser delegar a implementação de uma tarefa isolada mantendo o ciclo de TDD estrito. Para telas/componentes de apresentação frontend, use o agent implementador-frontend em vez deste.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: [Read, Write, Edit, Bash, Grep, Glob]
 model: inherit
 skills:
   - test-driven-development

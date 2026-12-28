@@ -1,7 +1,7 @@
 ---
 name: revisor-arquiteto
 description: Revisor de código read-only especializado em Clean Architecture, DDD, convenções de nomenclatura (T/I/E) e injeção de dependência. Use proativamente depois que uma tarefa do plano é implementada, para revisar o diff antes de seguir para a próxima tarefa.
-tools: Read, Grep, Glob, Bash, Skill
+tools: [Read, Grep, Glob, Bash, Skill]
 model: inherit
 skills:
   - code-review-gate

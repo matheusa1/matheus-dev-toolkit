@@ -45,8 +45,9 @@ jobs:
           dir=plugins/dev-methodology
           claude_v=$(jq -er .version "$dir/.claude-plugin/plugin.json")
           codex_v=$(jq -er .version "$dir/.codex-plugin/plugin.json")
-          if [ "$claude_v" != "$codex_v" ]; then
-            echo "Versões diferentes: Claude Code $claude_v, Codex $codex_v"
+          agy_v=$(jq -er .version "$dir/plugin.json")
+          if [ "$claude_v" != "$codex_v" ] || [ "$claude_v" != "$agy_v" ]; then
+            echo "Versões diferentes: Claude Code $claude_v, Codex $codex_v, AGY $agy_v"
             exit 1
           fi
           release_v=$(jq -er '.["."]' .release-please-manifest.json)

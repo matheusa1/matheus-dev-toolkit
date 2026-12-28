@@ -1,7 +1,7 @@
 ---
 name: revisor-acessibilidade
 description: Revisor read-only especializado em acessibilidade (semântica, teclado, leitor de tela, contraste, WCAG 2.2 AA) do diff de uma tarefa. Use proativamente, em paralelo com o revisor-arquiteto, SOMENTE quando o diff da tarefa altera interface de frontend (ver "Diff de UI" em using-dev-methodology) — nunca em tarefa sem arquivo de UI.
-tools: Read, Grep, Glob, Bash
+tools: [Read, Grep, Glob, Bash]
 model: inherit
 skills:
   - convencoes-frontend

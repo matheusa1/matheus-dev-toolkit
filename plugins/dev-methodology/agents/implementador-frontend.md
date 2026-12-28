@@ -1,7 +1,7 @@
 ---
 name: implementador-frontend
 description: Implementa uma tarefa de tela/componente de apresentação frontend (React), sem ciclo de TDD, seguindo as convenções de frontend do projeto. Use no lugar do parceiro-tdd quando a tarefa do plano for puramente de UI (components/, pages/, JSX que só renderiza), sem lógica de negócio própria.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: [Read, Write, Edit, Bash, Grep, Glob]
 model: inherit
 skills:
   - convencoes-frontend

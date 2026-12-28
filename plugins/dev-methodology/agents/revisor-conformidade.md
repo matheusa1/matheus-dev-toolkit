@@ -1,7 +1,7 @@
 ---
 name: revisor-conformidade
 description: Revisor read-only que compara o código implementado com o arquivo de especificação salvo em docs/especificacao/. Use proativamente ao final da implementação de todas as tarefas do plano, antes de considerar a feature pronta.
-tools: Read, Grep, Glob, Bash
+tools: [Read, Grep, Glob, Bash]
 model: inherit
 skills:
   - regras-de-codigo

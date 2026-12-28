@@ -1,7 +1,7 @@
 ---
 name: investigador-bugs
 description: Investiga de forma sistemática um bug ou comportamento inesperado relatado pelo usuário — reproduz, coleta evidência, testa hipóteses e isola a causa raiz antes de sugerir qualquer correção. Use quando o Matheus relatar um problema e quiser a investigação isolada do contexto principal, sem já sair editando código.
-tools: Read, Grep, Glob, Bash, Edit
+tools: [Read, Grep, Glob, Bash, Edit]
 model: inherit
 skills:
   - debugging-sistematico
