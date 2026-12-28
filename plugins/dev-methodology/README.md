@@ -106,9 +106,9 @@ juntos, numa rodada única, e não se repetem durante a execução.
   Antigravity (AGY), o mesmo lembrete vai como regra sempre ativa em
   `rules/AGENTS.md`. Todas as superfícies trazem a regra de commit, PR e
   MR sem atribuição de ferramenta. Um `PreToolUse` no shell
-  (`hooks/block-attribution.sh` no Claude Code/Codex e
-  `hooks/block-attribution-agy.sh` via `hooks.json` na raiz no AGY, com
-  `jq`/`python3` para ler o JSON e fallback POSIX `sh`/`sed`/`grep`) bloqueia `git commit`, `gh pr create|edit` e
+  (`hooks/block-attribution.sh` no Claude Code/Codex, só `sh`/`sed`/`grep`,
+  e `hooks/block-attribution-agy.sh` via `hooks.json` na raiz no AGY, que
+  requer `python3` para parsear JSON e respeitar aspas de shell) bloqueia `git commit`, `gh pr create|edit` e
   `glab mr create|update` que levem `Co-Authored-By`, `Claude-Session` ou
   "Generated with ..." e devolve ao agente o motivo para refazer sem a
   atribuição. Mensagem passada por arquivo (`git commit -F`) ou pelo

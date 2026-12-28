@@ -94,20 +94,20 @@ check_agy_output() {
     failures=$((failures + 1))
     return
   fi
-  if ! printf '%s' "$out" | jq -e 'type == "object" and ((keys - ["decision", "reason"]) | length == 0)' >/dev/null 2>&1; then
-    echo "FAIL [AGY] $name (invalid JSON object or unknown keys: $out)"
+  if ! printf '%s' "$out" | jq -se 'length == 1 and (.[0] | type == "object" and ((keys - ["decision", "reason"]) | length == 0))' >/dev/null 2>&1; then
+    echo "FAIL [AGY] $name (expected exactly one valid JSON object: $out)"
     failures=$((failures + 1))
     return
   fi
   if [ "$expected_decision" = "deny" ]; then
-    if printf '%s' "$out" | jq -e '.decision == "deny" and (.reason | type == "string" and length > 0)' >/dev/null 2>&1; then
+    if printf '%s' "$out" | jq -se 'length == 1 and .[0].decision == "deny" and (.[0].reason | type == "string" and length > 0)' >/dev/null 2>&1; then
       echo "ok   [AGY] $name"
     else
       echo "FAIL [AGY] $name (expected deny with non-empty reason, got: $out)"
       failures=$((failures + 1))
     fi
   else
-    if printf '%s' "$out" | jq -e '(.decision == null or .decision == "allow") and .reason == null' >/dev/null 2>&1; then
+    if printf '%s' "$out" | jq -se 'length == 1 and (.[0].decision == null or .[0].decision == "allow") and .[0].reason == null' >/dev/null 2>&1; then
       echo "ok   [AGY] $name"
     else
       echo "FAIL [AGY] $name (expected allow object, got: $out)"
@@ -142,6 +142,12 @@ expect_agy deny "CA01: blocks commit with escaped quotes before trailer" \
   "git commit -m \"fix: \\\"x\\\"\" -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy deny "CA01: blocks commit after && separator" \
   "cd /tmp/repo && git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
+expect_agy deny "CA01: blocks commit after newline separator" \
+  "cd /tmp/repo${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
+expect_agy deny "CA01: blocks heredoc commit" \
+  "git commit -m \"\$(cat <<'EOF'${nl}fix: x${nl}${nl}Co-Authored-By: X <x@x.com>${nl}EOF${nl})\""
+expect_agy deny "CA01: blocks git -C commit" \
+  "git -C /tmp/repo commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy deny "CA01: blocks commit with env var prefix" \
   "GIT_AUTHOR_NAME=Matheus git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy deny "CA02: blocks gh pr create with attribution" \
@@ -182,10 +188,14 @@ expect_agy allow "CA03: ignores git commit mentioned only in lastUserInput" \
   "Mostra a trailer antes do git commit"
 expect_agy allow "CA03: allows grep mentioning git commit and attribution" \
   "grep -rn 'git commit.*Co-Authored-By' docs/"
+expect_agy allow "CA03: allows grep with parenthesized (git commit) inside quotes" \
+  "grep -E '(git commit).*Co-Authored-By' docs/"
 expect_agy allow "CA03: allows rg pipeline mentioning git commit and attribution" \
   "rg 'git commit' docs/ | grep 'Co-Authored-By:'"
 expect_agy allow "CA03: allows echo mentioning git commit and attribution" \
   "echo \"git commit -m 'Co-Authored-By: X'\""
+expect_agy allow "CA03: allows attribution in earlier command when commit itself is clean" \
+  "echo 'Co-Authored-By: X' && git commit -m 'chore(x): 🔧 ajusta config'"
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures test(s) failed"
