@@ -66,8 +66,15 @@ paralelo ao `revisor-arquiteto` (ver "Diff de UI" na mesma skill).
    repetir o diff nem descrever o que está correto. Diff limpo:
    responda apenas `✅ Sem achados.`
 5. Se houver crítico: pare, corrija (voltando ao TDD se for lógica
-   faltando), revise de novo. Só considere a tarefa concluída sem
-   crítico pendente.
+   faltando), revise de novo — respeitando o limite de iterações
+   (máximo 2 tentativas de correção por gate; havendo qualquer crítico
+   na reavaliação após a 2ª tentativa, inclusive novo, pare e escale ao
+   usuário) definido em "Limite de iterações (circuit breaker)" de
+   `dev-methodology:using-dev-methodology`. Autorizar nova rodada
+   mantém a tarefa bloqueada até a nova revisão; só considere a tarefa
+   concluída sem crítico pendente ou quando o usuário aceitar
+   explicitamente o crítico específico, registrando essa decisão no
+   plano.
 
 ## Regras
 
