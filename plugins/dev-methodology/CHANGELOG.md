@@ -5,6 +5,16 @@ duas manifests (`.claude-plugin/plugin.json` e
 `.codex-plugin/plugin.json`), que sobem sempre juntas. O Release Please
 atualiza este arquivo e os manifestos no PR de release.
 
+## [1.1.1](https://github.com/matheusa1/matheus-dev-toolkit/compare/v1.1.0...v1.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **agy-agents-e-logo:** 🐛 corrige frontmatter dos agents e metadados do plugin no AGY ([5e3d847](https://github.com/matheusa1/matheus-dev-toolkit/commit/5e3d847a1316fab142caf41915e6c2c9d7ce47c8))
+* **agy-agents-e-logo:** 🐛 corrige frontmatter dos agents e metadados do plugin no AGY ([290ae98](https://github.com/matheusa1/matheus-dev-toolkit/commit/290ae987b413f69fa652936421233f228188ca9b))
+* **agy-agents-e-logo:** 🐛 habilita rota de navegador nativo no executor-casos-teste do AGY ([d025ce5](https://github.com/matheusa1/matheus-dev-toolkit/commit/d025ce55c415b000d70b827a6cc3583cc7529d9a))
+* **agy-agents-e-logo:** 🐛 separa frontmatter nativo dos agents entre AGY e Claude Code ([72c88ec](https://github.com/matheusa1/matheus-dev-toolkit/commit/72c88ecc628e8349e9a04c7a568b3c35a80bf6f5))
+
 ## [1.1.0](https://github.com/matheusa1/matheus-dev-toolkit/compare/v1.0.1...v1.1.0) (2026-12-28)
 
 

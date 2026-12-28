@@ -1,6 +1,6 @@
 {
   "name": "dev-methodology",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Do requisito à entrega. Especifique funcionalidades, derive casos de teste dos critérios de aceite, implemente com TDD e revise o código antes de documentar a entrega. O fluxo se adapta ao tamanho da tarefa e inclui investigação de bugs.",
   "author": {
     "name": "Matheus"
