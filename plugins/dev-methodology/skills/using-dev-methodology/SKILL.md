@@ -182,20 +182,27 @@ ping-pong em código legado ou requisitos com trade-offs:
 - **Escopo do contador**: independente por gate (cada tarefa no
   `code-review-gate` tem seu próprio limite; `revisor-conformidade` e
   `executor-casos-teste` têm os seus).
-- **Ao atingir o limite**: se o achado crítico ou CT falhando persistir
-  após a 2ª tentativa de correção, **pare automaticamente** (não inicie
-  uma 3ª correção) e escale para o Matheus com:
-  1. **Resumo do impasse**: qual gate bloqueou, qual achado crítico
-     (`🔴`) ou `CTxx`/`CAxx` continua falhando e o que foi tentado nas
-     2 rodadas.
+- **Ao atingir o limite**: se **qualquer** achado crítico (`🔴`) ou CT
+  falhando (`❌`) aparecer na reavaliação após a 2ª tentativa de
+  correção — seja o bloqueio original ou um novo introduzido na
+  correção —, **pare automaticamente** (não inicie uma 3ª correção) e
+  escale para o Matheus com:
+  1. **Resumo do impasse**: qual gate bloqueou, quais achados críticos
+     (`🔴`) ou `CTxx`/`CAxx` permanecem (ou surgiram) e o que foi
+     tentado nas 2 rodadas.
   2. **Arquivos envolvidos**: caminhos com `arquivo:linha` (e spec/CT
      afetados, quando aplicável).
   3. **Opções objetivas de decisão**: caminhos concretos para destravar
      (ex.: aceitar o trade-off e seguir, ajustar a spec/CT, autorizar
      nova rodada com orientação explícita ou intervir manualmente).
-- **Retomada**: só avance ou volte a editar após a decisão do Matheus.
-  Se ele autorizar nova rodada com direção explícita, o contador
-  reinicia para aquela decisão.
+- **Retomada**: só avance ou volte a editar após a decisão do Matheus:
+  - Se ele **autorizar nova rodada** com direção explícita, o gate
+    **continua bloqueado** até corrigir e reavaliar (o contador
+    reinicia para aquela direção).
+  - Só considere o gate liberado/tarefa concluída com pendência quando
+    o Matheus **aceitar explicitamente o crítico ou divergência
+    específica**, registrando a decisão no plano (ou na spec/CT,
+    conforme o caso).
 
 ## Documentação final
 

@@ -56,9 +56,10 @@ Ao ser invocado:
 
 O ciclo de correção e re-execução dos CTs segue a regra de "Limite de
 iterações (circuit breaker)" em `dev-methodology:using-dev-methodology`
-(máximo 2 tentativas de correção após a primeira falha; persistindo CT
-falhando, o orquestrador para e escala ao usuário em vez de repetir o
-loop indefinidamente).
+(máximo 2 tentativas de correção após a primeira falha; havendo
+qualquer CT falhando na re-execução após a 2ª tentativa, inclusive
+novo, o orquestrador para e escala ao usuário em vez de repetir o loop
+indefinidamente).
 
 Encerre a aplicação e qualquer processo que você iniciou.
 
