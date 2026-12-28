@@ -2,7 +2,7 @@
 
 <img src="./assets/logo.png" alt="Logo do Dev Methodology" width="128">
 
-Metodologia de desenvolvimento pessoal para Claude Code e Codex, inspirada no
+Metodologia de desenvolvimento pessoal para Claude Code, Codex e Antigravity (AGY), inspirada no
 [Superpowers](https://github.com/obra/superpowers) (obra), mas ajustada
 ao fluxo de trabalho do Matheus: TypeScript full-stack (NestJS, React,
 React Native), Clean Architecture + DDD, TDD e disciplina de processo
@@ -100,16 +100,19 @@ juntos, numa rodada única, e não se repetem durante a execução.
     divergências no próprio arquivo.
   - `investigador-bugs` — investiga um bug relatado até a causa raiz
     confirmada, sem sair corrigindo por tentativa e erro.
-- **Hooks**: lembrete de sessão (`SessionStart`) apontando para
-  `using-dev-methodology` e, no Claude Code, lembrete curto a cada
-  mensagem (`UserPromptSubmit`) para carregá-la se ainda não foi
-  carregada. As duas notas também trazem a regra de commit, PR e MR
-  sem atribuição de ferramenta. Um `PreToolUse` no Bash
-  (`hooks/block-attribution.sh`, só `sh`, `sed` e `grep`) bloqueia `git
-  commit`, `gh pr create|edit` e `glab mr create|update` que levem
-  `Co-Authored-By`, `Claude-Session` ou "Generated with Claude Code",
-  e devolve ao agente o motivo para refazer sem a atribuição. Mensagem
-  passada por arquivo (`git commit -F`) ou pelo editor não é checada.
+- **Hooks e regras**: no Claude Code, lembrete de sessão (`SessionStart`)
+  apontando para `using-dev-methodology` e lembrete curto a cada mensagem
+  (`UserPromptSubmit`) para carregá-la se ainda não foi carregada; no
+  Antigravity (AGY), o mesmo lembrete vai como regra sempre ativa em
+  `rules/AGENTS.md`. Todas as superfícies trazem a regra de commit, PR e
+  MR sem atribuição de ferramenta. Um `PreToolUse` no shell
+  (`hooks/block-attribution.sh` no Claude Code/Codex, só `sh`/`sed`/`grep`,
+  e `hooks/block-attribution-agy.sh` via `hooks.json` na raiz no AGY, que
+  requer `python3` para parsear JSON e respeitar aspas de shell) bloqueia `git commit`, `gh pr create|edit` e
+  `glab mr create|update` que levem `Co-Authored-By`, `Claude-Session` ou
+  "Generated with ..." e devolve ao agente o motivo para refazer sem a
+  atribuição. Mensagem passada por arquivo (`git commit -F`) ou pelo
+  editor não é checada.
   No Codex desktop, o hook local requer revisão e confiança, e o
   `PreToolUse` depende de a versão do Codex suportar esse evento. Sem
   matcher, a configuração do Codex responde aos eventos de
