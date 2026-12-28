@@ -7,5 +7,16 @@
   "documentationUrl": "https://github.com/matheusa1/matheus-dev-toolkit/tree/main/plugins/dev-methodology#readme",
   "author": {
     "name": "Matheus"
-  }
+  },
+  "agents": [
+    "./claude-agents/executor-casos-teste.md",
+    "./claude-agents/gerador-modulo.md",
+    "./claude-agents/implementador-frontend.md",
+    "./claude-agents/investigador-bugs.md",
+    "./claude-agents/parceiro-tdd.md",
+    "./claude-agents/revisor-acessibilidade.md",
+    "./claude-agents/revisor-arquiteto.md",
+    "./claude-agents/revisor-conformidade.md",
+    "./claude-agents/revisor-responsividade.md"
+  ]
 }

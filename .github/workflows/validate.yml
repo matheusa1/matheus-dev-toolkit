@@ -68,8 +68,13 @@ jobs:
         run: |
           dir=plugins/dev-methodology
           status=0
-          for agent in "$dir"/agents/*.md; do
-            for skill in $(awk '/^---$/{n++; next} n==1 && /^  - /{print $2}' "$agent"); do
+          for agent in "$dir"/claude-agents/*.md; do
+            for skill in $(awk '
+              /^---$/ { n++; in_skills = 0; next }
+              n == 1 && /^skills:[[:space:]]*$/ { in_skills = 1; next }
+              n == 1 && in_skills && /^  - / { print $2; next }
+              n == 1 && in_skills && !/^[[:space:]]*$/ { in_skills = 0 }
+            ' "$agent"); do
               [ -f "$dir/skills/$skill/SKILL.md" ] ||
                 { echo "$agent: skill $skill não existe"; status=1; }
             done
