@@ -6,6 +6,7 @@ from pathlib import Path
 AGY_TOOLS = {
     'read_file', 'write_file', 'edit_file', 'run_command',
     'send_message', 'manage_task', 'schedule', 'search_web',
+    'invoke_subagent',
 }
 
 
