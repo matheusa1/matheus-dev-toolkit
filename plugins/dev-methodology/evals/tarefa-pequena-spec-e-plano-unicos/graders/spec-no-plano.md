@@ -1,9 +1,11 @@
 ---
-type: tool_used
-tool: Write
-input_match: "## Spec"
-min: 1
+type: regex
+target:
+  source: file
+  path: docs/planos/2026-01-15-resumo-mensal.md
+pattern: '^## Spec\b'
+flags: m
 weight: 1
 ---
 
-A spec é incluída como seção `## Spec` no topo do arquivo de plano.
+O arquivo de plano contém a seção `## Spec`.

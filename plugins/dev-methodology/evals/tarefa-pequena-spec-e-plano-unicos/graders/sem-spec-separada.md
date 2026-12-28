@@ -1,9 +1,7 @@
 ---
-type: tool_used
-tool: Write
-input_match: "docs/especificacao/"
-min: 0
-max: 0
+type: file_exists
+path: "docs/especificacao/**"
+exists: false
 weight: 2
 ---
 

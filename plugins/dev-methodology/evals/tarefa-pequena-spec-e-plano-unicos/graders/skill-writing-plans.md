@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: writing-plans
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?writing-plans"'
 min: 1
 weight: 1
 ---

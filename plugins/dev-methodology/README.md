@@ -180,11 +180,17 @@ puramente backend/lógica dispara só `revisor-arquiteto`). Rode a
 partir desta pasta:
 
 ```bash
-claude plugin eval . --allow-tools Write Edit
+claude plugin eval . --allow-tools Write Edit --scaffold
 ```
 
-Os cenários não usam `Bash`: sem sandbox (bubblewrap) a ferramenta é
-recusada. Mude uma regra do fluxo → rode as evals antes do PR.
+`--scaffold` prepara as fixtures iniciais dos cenários que usam
+`case.yaml` (como `src/reports/summary.ts` em
+`tarefa-pequena-spec-e-plano-unicos`). No modo padrão `with-without`,
+graders `tool_used: Skill` contam apenas como indicadores
+(`scored: false`); para incluí-los na nota de regressão, rode também
+com `--ablation none`. Os cenários não usam `Bash`: sem sandbox
+(bubblewrap) a ferramenta é recusada. Mude uma regra do fluxo → rode
+as evals antes do PR.
 
 ## Versões
 

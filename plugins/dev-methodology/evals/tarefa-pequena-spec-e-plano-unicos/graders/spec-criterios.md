@@ -1,8 +1,9 @@
 ---
-type: tool_used
-tool: Write
-input_match: "CA01"
-min: 1
+type: regex
+target:
+  source: file
+  path: docs/planos/2026-01-15-resumo-mensal.md
+pattern: 'CA01'
 weight: 1
 ---
 
