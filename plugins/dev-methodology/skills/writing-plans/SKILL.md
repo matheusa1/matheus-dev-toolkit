@@ -105,10 +105,10 @@ por tarefa, ou poucos ciclos).
      O conteúdo é exatamente essa única linha `*` — **não** adicione
      `!.gitignore` nem qualquer outra exceção: o próprio `.gitignore`
      também deve ficar fora do versionamento, junto com os planos.
-   - Este arquivo é a fonte de verdade do plano durante toda a
-     implementação — as ferramentas de progresso disponíveis espelham
-     esse checklist, mas o arquivo é o que sobrevive a uma
-     compactação de contexto ou a uma nova sessão.
+   - Este arquivo é a fonte de verdade do plano e das decisões de
+     execução durante toda a implementação — as ferramentas de
+     progresso disponíveis espelham esse checklist, mas o arquivo é o
+     que sobrevive a uma compactação de contexto ou a uma nova sessão.
 
    - **Tarefa pequena**: o mesmo arquivo já começa com a seção
      `## Spec` escrita pelo `brainstorming`; acrescente o checklist
@@ -124,6 +124,37 @@ por tarefa, ou poucos ciclos).
    só" (carregue-a se ainda não estiver nesta sessão). Depois dessa
    rodada, execute o plano sem novas perguntas de processo.
 
+8. **Persista as decisões no topo do arquivo de plano** logo após a
+   confirmação da rodada única, antes de iniciar a primeira tarefa.
+   Adicione um cabeçalho curto no topo de
+   `docs/planos/AAAA-MM-DD-nome-tarefa.md` (logo após o título `# ...`,
+   se houver, e acima de `## Spec` na tarefa pequena ou de
+   `## Restrições técnicas`/checklist na tarefa grande):
+
+   ```markdown
+   ## Decisões de execução
+
+   - **Execução**: `subagents` | `inline`
+   - **Commit**: `por tarefa` | `sem commit`
+   - **Conformidade**: `revisor-conformidade` | `inline`
+   - **Branch base**: `<branch>`
+   ```
+
+   - Na tarefa pequena, preencha `Conformidade` como `inline` (não
+     entra na rodada única, mas fica explícito para a retomada).
+   - `Branch base` registra a branch de referência de onde a entrega
+     saiu (ex.: `main`, `develop`), usada depois nos comandos de diff
+     da branch (`regras-de-codigo`).
+   - Se o Matheus alterar alguma preferência no meio do plano,
+     atualize esse cabeçalho no arquivo antes de seguir.
+   - **Ao retomar um plano já aprovado** (após compactação de contexto
+     ou em outra sessão), leia esse cabeçalho junto com o checklist,
+     reconcilie o estado com o Git e reutilize as decisões já
+     registradas sem repetir a rodada única; se não houver evidência de
+     aprovação ou faltarem campos, siga "Persistência e retomada" em
+     `dev-methodology:using-dev-methodology` e persista imediatamente o
+     cabeçalho atualizado.
+
 ## Regras
 
 - Não junte múltiplas responsabilidades em uma tarefa só (ex: domínio +
@@ -138,7 +169,9 @@ por tarefa, ou poucos ciclos).
   ou, após escalonamento pelo circuit breaker, quando o Matheus
   aceitar explicitamente o crítico específico e essa decisão estiver
   registrada no plano (autorizar nova rodada mantém a tarefa bloqueada
-  até a nova revisão).
+  até a nova revisão) — e depois de concluir a integração da worktree
+  (em grupo `[P<n>]`) e o commit da tarefa (quando `Commit: por
+  tarefa`).
 - Na dúvida se duas tarefas podem ser paralelas, não marque — trate
   como sequencial. Conflito de merge custa mais caro que rodar em
   série.
@@ -156,7 +189,8 @@ informe o progresso na conversa.
   qualquer código.
 - Ao terminar uma tarefa (TDD completo + code review sem críticos ou
   com crítico específico explicitamente aceito pelo Matheus e
-  registrado no plano — nunca enquanto houver nova rodada pendente),
+  registrado no plano — nunca enquanto houver nova rodada pendente — +
+  integração da worktree e commit da tarefa, quando aplicáveis),
   marque-a como concluída imediatamente — não acumule várias tarefas
   prontas para marcar todas de uma vez no final.
 - Se o plano mudar durante a execução (nova tarefa, tarefa quebrada em

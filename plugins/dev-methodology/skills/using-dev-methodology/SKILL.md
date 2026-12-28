@@ -94,7 +94,8 @@ confirmada normalmente é trivial ou pequeno.
 2. **Plano** → `writing-plans`. Checklist com tags `[P<n>]`,
    criticidade e arquivos de cada tarefa, salvo em
    `docs/planos/AAAA-MM-DD-nome-tarefa.md`, pede confirmação com a
-   rodada única de perguntas (ver "Perguntas: uma rodada só").
+   rodada única de perguntas e persiste as respostas no topo do
+   arquivo de plano (ver "Perguntas: uma rodada só").
 3. **Para cada tarefa do plano**:
    a. **Tela/componente de apresentação** (`components/`, `pages/`,
       JSX que só renderiza) → `convencoes-frontend` (inline ou agent
@@ -167,6 +168,41 @@ Regras:
   agent na primeira vez que forem necessárias, e a resposta vale para
   o resto da conversa.
 - `brainstorming` é sempre inline.
+
+### Persistência e retomada
+
+As respostas da rodada única não devem ficar só na memória da conversa:
+
+- **Persistir ao confirmar**: logo após a confirmação da rodada única,
+  grave no topo de `docs/planos/AAAA-MM-DD-nome-tarefa.md` o cabeçalho
+  curto `## Decisões de execução` com `Execução`, `Commit`,
+  `Conformidade` e `Branch base` (formato em `writing-plans`). Se o
+  Matheus mudar alguma preferência durante a execução, atualize o
+  cabeçalho no arquivo.
+- **Confirmar aprovação antes de retomar**: como `writing-plans` salva
+  o arquivo antes da rodada única, existir um arquivo em `docs/planos/`
+  não prova que o plano foi aprovado. Só retome a execução com
+  evidência de aprovação (cabeçalho `## Decisões de execução` já
+  gravado, tarefas já iniciadas/concluídas ou confirmação explícita do
+  Matheus). Sem essa evidência — inclusive quando o cabeçalho faltar
+  por interrupção antes da confirmação —, não comece a implementar:
+  peça a aprovação do plano/spec junto apenas das preferências ainda
+  desconhecidas e grave o cabeçalho ao confirmar.
+- **Ler e persistir lacunas na retomada**: em um plano já aprovado
+  retomado após compactação de contexto ou em outra sessão, leia o
+  cabeçalho `## Decisões de execução` antes de agir e reutilize as
+  decisões registradas **sem perguntar novamente**. Se o cabeçalho
+  estiver ausente ou incompleto, pergunte apenas os campos faltantes e
+  **crie ou atualize imediatamente** o cabeçalho no arquivo com todos
+  os valores recuperados/confirmados (o mesmo vale se o Matheus
+  informar uma preferência diferente na retomada).
+- **Reconciliar checklist com o Git**: antes de iniciar o próximo item
+  pendente (sobretudo tarefas dependentes), verifique o estado real do
+  repositório (`git status`, `git log` e `git worktree list` quando
+  houver grupos `[P<n>]`). Se uma tarefa anterior ainda tiver worktree
+  não integrada, commit pendente (com `Commit: por tarefa`) ou
+  alterações inacabadas, conclua a integração/commit — ou ajuste o
+  checklist para refletir o estado real — antes de avançar.
 
 ## Limite de iterações (circuit breaker)
 
@@ -300,6 +336,10 @@ saída de ferramenta:
 
 - Tarefa trivial → direto ao ponto (ver "Tamanho da tarefa").
 - Spec/plano já dados pelo Matheus → confirme e siga, sem refazer.
+- Retomada de plano já aprovado em `docs/planos/` → leia o cabeçalho
+  `## Decisões de execução`, reconcilie o checklist com o Git e siga do
+  próximo item pendente sem repetir a rodada única (ver "Persistência e
+  retomada").
 - Pedido explícito para pular uma etapa → respeite naquela tarefa.
 
 ## Progresso na interface
