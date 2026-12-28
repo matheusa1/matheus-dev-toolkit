@@ -49,8 +49,123 @@ GIT_FLAGS_WITH_ARG = {
 SEPARATORS = {";", "&", "&&", "|", "||", "(", ")", "\n"}
 
 
+def strip_continuations_and_heredocs(command_line: str) -> str:
+    out: list[str] = []
+    i = 0
+    n = len(command_line)
+    in_single = False
+    in_double = False
+    pending_heredocs: list[tuple[str, bool]] = []
+
+    while i < n:
+        ch = command_line[i]
+
+        if in_single:
+            out.append(ch)
+            if ch == "\x27":
+                in_single = False
+            i += 1
+            continue
+
+        if in_double:
+            if ch == "\\" and i + 1 < n:
+                if command_line[i + 1] == "\n":
+                    i += 2
+                    continue
+                out.append(ch)
+                out.append(command_line[i + 1])
+                i += 2
+                continue
+            out.append(ch)
+            if ch == "\"":
+                in_double = False
+            i += 1
+            continue
+
+        if ch == "\\" and i + 1 < n:
+            if command_line[i + 1] == "\n":
+                i += 2
+                continue
+            out.append(ch)
+            out.append(command_line[i + 1])
+            i += 2
+            continue
+
+        if ch == "\x27":
+            in_single = True
+            out.append(ch)
+            i += 1
+            continue
+
+        if ch == "\"":
+            in_double = True
+            out.append(ch)
+            i += 1
+            continue
+
+        if ch == "<" and i + 1 < n and command_line[i + 1] == "<":
+            if i + 2 < n and command_line[i + 2] == "<":
+                out.append("<<<")
+                i += 3
+                continue
+            j = i + 2
+            strip_tabs = False
+            if j < n and command_line[j] == "-":
+                strip_tabs = True
+                j += 1
+            while j < n and command_line[j] in " \t":
+                j += 1
+            delim_chars: list[str] = []
+            while j < n and command_line[j] not in " \t\r\n;&|()<>":
+                c = command_line[j]
+                if c in ("\x27", "\""):
+                    q = c
+                    j += 1
+                    while j < n and command_line[j] != q:
+                        delim_chars.append(command_line[j])
+                        j += 1
+                    if j < n and command_line[j] == q:
+                        j += 1
+                elif c == "\\" and j + 1 < n:
+                    delim_chars.append(command_line[j + 1])
+                    j += 2
+                else:
+                    delim_chars.append(c)
+                    j += 1
+            if delim_chars:
+                pending_heredocs.append(("".join(delim_chars), strip_tabs))
+            out.append(" ")
+            i = j
+            continue
+
+        if ch == "\n":
+            out.append("\n")
+            i += 1
+            if pending_heredocs:
+                for delim, strip_tabs in pending_heredocs:
+                    while i < n:
+                        nl = command_line.find("\n", i)
+                        if nl == -1:
+                            line = command_line[i:]
+                            i = n
+                        else:
+                            line = command_line[i:nl]
+                            i = nl + 1
+                        candidate = line.lstrip("\t") if strip_tabs else line
+                        if candidate == delim:
+                            break
+                pending_heredocs.clear()
+            continue
+
+        out.append(ch)
+        i += 1
+
+    return "".join(out)
+
+
 def split_commands(command_line: str) -> list[list[str]]:
-    lexer = shlex.shlex(command_line, posix=True, punctuation_chars=";&|()\n")
+    cleaned = strip_continuations_and_heredocs(command_line)
+    lexer = shlex.shlex(cleaned, posix=True, punctuation_chars=";&|()\n")
     lexer.whitespace = " \t\r"
     lexer.commenters = ""
     segments: list[list[str]] = []

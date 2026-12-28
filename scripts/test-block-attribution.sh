@@ -144,6 +144,8 @@ expect_agy deny "CA01: blocks commit after && separator" \
   "cd /tmp/repo && git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy deny "CA01: blocks commit after newline separator" \
   "cd /tmp/repo${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
+expect_agy deny "CA01: blocks multiline commit with backslash line continuation" \
+  "git commit \\${nl}  -m 'fix: x' \\${nl}  -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy deny "CA01: blocks heredoc commit" \
   "git commit -m \"\$(cat <<'EOF'${nl}fix: x${nl}${nl}Co-Authored-By: X <x@x.com>${nl}EOF${nl})\""
 expect_agy deny "CA01: blocks git -C commit" \
@@ -187,9 +189,13 @@ expect_agy allow "CA03: ignores git commit mentioned only in lastUserInput" \
   "echo 'Co-Authored-By: X'" \
   "Mostra a trailer antes do git commit"
 expect_agy allow "CA03: allows grep mentioning git commit and attribution" \
-  "grep -rn 'git commit.*Co-Authored-By' docs/"
+  "grep -rn 'git commit.*Co-Authored-By:' docs/"
 expect_agy allow "CA03: allows grep with parenthesized (git commit) inside quotes" \
-  "grep -E '(git commit).*Co-Authored-By' docs/"
+  "grep -E '(git commit).*Co-Authored-By:' docs/"
+expect_agy allow "CA03: allows cat literal heredoc containing git commit example" \
+  "cat <<'EOF' > docs/example.md${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'${nl}EOF"
+expect_agy deny "CA01: blocks real commit after cat literal heredoc" \
+  "cat <<-EOF > /tmp/note.md${nl}	git commit -m 'exemplo'${nl}	EOF${nl}git commit -m 'fix: x' -m 'Co-Authored-By: X <x@x.com>'"
 expect_agy allow "CA03: allows rg pipeline mentioning git commit and attribution" \
   "rg 'git commit' docs/ | grep 'Co-Authored-By:'"
 expect_agy allow "CA03: allows echo mentioning git commit and attribution" \
