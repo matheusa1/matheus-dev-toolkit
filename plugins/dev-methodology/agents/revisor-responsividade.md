@@ -1,11 +1,12 @@
 ---
 name: revisor-responsividade
 description: Revisor read-only especializado em responsividade e mobile first (breakpoints, overflow, toque, telas estreitas e largas) do diff de uma tarefa. Use proativamente, em paralelo com o revisor-arquiteto, SOMENTE quando o diff da tarefa altera interface de frontend (ver "Diff de UI" em using-dev-methodology) — nunca em tarefa sem arquivo de UI.
-tools: Read, Grep, Glob, Bash
-model: inherit
+tools:
+  - read_file
+  - run_command
 skills:
-  - convencoes-frontend
-  - regras-de-codigo
+  - ../skills/convencoes-frontend
+  - ../skills/regras-de-codigo
 ---
 
 **Skills obrigatórias:** `convencoes-frontend` e `regras-de-codigo`.

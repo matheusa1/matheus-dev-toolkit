@@ -16,6 +16,11 @@
           "type": "json",
           "path": "plugins/dev-methodology/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugins/dev-methodology/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

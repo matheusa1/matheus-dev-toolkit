@@ -1,10 +1,14 @@
 ---
 name: executor-casos-teste
 description: Executa os casos de teste (CTxx) salvos em docs/casos-teste/ contra a aplicação rodando — endpoints via HTTP e telas via navegador — e registra passou/falhou por CT, com os passos que falharam, marcando divergências. Use no fim da implementação, depois do code review de todas as tarefas e da conformidade, antes de considerar a feature pronta (em tarefas grandes, em tarefas pequenas com mudança observável de API ou UI ou sob pedido explícito; dispensado no fluxo automático de tarefas pequenas puramente internas).
-model: inherit
-disallowedTools: Agent, NotebookEdit, WebSearch, WebFetch
+tools:
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
+  - invoke_subagent
 skills:
-  - casos-de-teste
+  - ../skills/casos-de-teste
 ---
 
 **Skills obrigatórias:** `casos-de-teste`. Antes de agir, verifique se
@@ -33,8 +37,13 @@ Ao ser invocado:
      os dados do passo e compare status e corpo com o resultado
      esperado.
    - **Tela**: use a ferramenta de navegador disponível na sessão
-     (Playwright, Claude in Chrome ou outra). Sem navegador, marque os
-     CTs de tela como **Não executado — executar manualmente**.
+     (Playwright, Claude in Chrome, subagente `browser` ou outra). Se o
+     executor não tiver acesso direto ao navegador, mas o agente
+     principal dispuser de navegador na sessão (como o subagente
+     `browser` do AGY), solicite ao agente principal a execução dos
+     passos de tela com retorno de evidência antes de encerrar; sem
+     navegador disponível, marque os CTs de tela como **Não executado —
+     executar manualmente**.
    - Siga o passo como escrito. Não ajuste o caso para bater com o
      código.
    - Falha de ambiente (rede, navegador, serviço externo fora do ar,

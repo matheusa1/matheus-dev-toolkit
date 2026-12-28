@@ -68,8 +68,9 @@ for agent in agents:
     if has_skills:
         assert declared_skills, f'{agent}: empty skills list'
     first_paragraph = body.split('\n\n', 1)[0]
-    for skill_name in declared_skills:
-        assert (skills / skill_name / 'SKILL.md').is_file(), f'{agent}: missing skill {skill_name}'
+    for raw_skill in declared_skills:
+        skill_name = raw_skill.removeprefix('../skills/')
+        assert (skills / skill_name / 'SKILL.md').is_file(), f'{agent}: missing skill {raw_skill}'
         assert f'`{skill_name}`' in first_paragraph, (
             f'{agent}: skill `{skill_name}` must be listed in the opening instruction of the body'
         )
