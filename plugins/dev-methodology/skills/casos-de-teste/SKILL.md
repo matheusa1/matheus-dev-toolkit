@@ -1,6 +1,6 @@
 ---
 name: casos-de-teste
-description: Gera os casos de teste (formato Xray manual, CTxx com pré-condição, requisitos CA e passos Ação | Dados | Resultado esperado) a partir da especificação aprovada, sem viés de implementação, incluindo testes de endpoint quando a entrega tem API. Use logo depois que a spec do brainstorming for salva, antes do plano, ou quando o Matheus pedir casos de teste de uma spec.
+description: Gera os casos de teste (formato Xray manual, CTxx com pré-condição, requisitos CA e passos Ação | Dados | Resultado esperado) a partir da especificação aprovada, sem viés de implementação, incluindo testes de endpoint quando a entrega tem API. Use logo depois que a spec do brainstorming for salva, antes do plano, em tarefas grandes e em tarefas pequenas com mudança de comportamento observável (API ou UI) — dispensada em tarefas pequenas puramente internas — ou quando o Matheus pedir casos de teste de uma spec.
 ---
 
 # Casos de teste a partir da spec
@@ -12,6 +12,21 @@ revisão (agent `executor-casos-teste`). Roda logo depois da spec,
 
 O formato de referência está em [`exemplo.md`](exemplo.md) (domínio
 fictício) — use a estrutura, não o domínio.
+
+## Quando gerar (e quando dispensar)
+
+- **Obrigatório**: toda tarefa **grande**, toda tarefa **pequena com
+  mudança de comportamento observável (API ou UI)**, ou quando o
+  Matheus pedir explicitamente.
+- **Dispensado no fluxo automático**: tarefa **pequena puramente
+  interna** (ex.: refactor localizado, ajuste de
+  infraestrutura/configuração ou otimização sem mudança de
+  comportamento observável de API ou tela). Nesses casos, salvo pedido
+  explícito do Matheus, não crie arquivo em `docs/casos-teste/` nem
+  execute `executor-casos-teste` — testes automatizados +
+  `code-review-gate` + conformidade inline são validação suficiente.
+- Na dúvida se uma tarefa pequena altera comportamento observável de
+  API ou UI, gere os casos de teste.
 
 ## Sem viés de implementação
 

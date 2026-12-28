@@ -123,7 +123,7 @@ por tarefa, ou poucos ciclos).
 
 7. **Peça confirmação numa rodada única** (use a ferramenta de perguntas disponível): aprovar
    o plano (e a spec, na tarefa pequena), citando o arquivo de casos de
-   teste, junto com as decisões de
+   teste (quando houver), junto com as decisões de
    execução — subagents ou inline, commit por tarefa, e conformidade
    final (só tarefa grande). Perguntas, opções e regras em
    `dev-methodology:using-dev-methodology` → "Perguntas: uma rodada
