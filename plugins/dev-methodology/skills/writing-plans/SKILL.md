@@ -54,6 +54,12 @@ por tarefa, ou poucos ciclos).
      remove ou atualiza dependência é sempre sequencial (as worktrees
      paralelas compartilham as dependências do diretório principal, e
      dois lockfiles alterados em paralelo conflitam no merge).
+   - Ao fechar o grupo, o projeto precisa continuar compilável — se uma
+     tarefa altera contrato ou assinatura já consumido fora do grupo,
+     preserve compatibilidade até a tarefa dependente ou agrupe a
+     mudança com a migração dos consumidores (em sequência, se houver
+     conflito de arquivo), para o typecheck/build pós-integração não
+     bloquear a própria migração.
    Agrupe essas tarefas com uma tag `[P<n>]` no checklist — tarefas com
    o mesmo `n` podem ser disparadas ao mesmo tempo; tarefas sem tag ou
    com `n` diferente seguem sequenciais. O caso mais comum é um módulo

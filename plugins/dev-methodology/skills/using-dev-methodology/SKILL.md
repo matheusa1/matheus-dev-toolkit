@@ -147,8 +147,12 @@ espalhadas pelo fluxo:
 2. **Execução** — Subagents (recomendado quando há 2+ tarefas ou diff
    grande: o contexto principal fica limpo) / Inline (mais rápido para
    1-2 tarefas curtas). Vale para TDD, frontend, review e scaffold.
-3. **Commit** — Um commit por tarefa / Sem commit (eu commito depois).
-   Define também como as worktrees paralelas são integradas.
+3. **Commit** — Um commit por tarefa (recomendado quando há grupos
+   `[P<n>]`: mantém o `HEAD` atualizado para paralelismo em worktrees)
+   / Sem commit (eu commito depois — desabilita paralelismo em
+   worktrees para grupos `[P<n>]` que dependam de tarefas anteriores
+   não commitadas, que caem para execução sequencial). Define também
+   como as worktrees paralelas são integradas quando rodam.
 4. **Conformidade final** (só tarefa grande) — Agent
    `revisor-conformidade` (recomendado) / Inline.
 

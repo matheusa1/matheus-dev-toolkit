@@ -70,5 +70,14 @@ Some ao preparo: `cp <raiz-principal>/.env* . 2>/dev/null || true`.
 3. Remove: `git worktree remove --force <worktree>` e
    `git branch -D <branch-da-worktree>`.
 
-Depois de integrar o grupo inteiro, rode a suíte relacionada uma vez no
-diretório principal.
+Depois de integrar o grupo inteiro, rode no diretório principal:
+
+- a suíte de testes relacionada; e
+- o typecheck/build do projeto, quando existir (ex: `tsc --noEmit`,
+  script de `typecheck` ou `build`), para pegar conflitos de tipos e
+  imports entre tarefas implementadas em paralelo.
+
+Só avance para tarefas dependentes do grupo quando essas verificações
+passarem. Se o typecheck/build falhar em um consumidor existente por
+mudança de contrato do grupo, preserve compatibilidade ou ajuste o
+agrupamento no plano antes de liberar as tarefas dependentes.
