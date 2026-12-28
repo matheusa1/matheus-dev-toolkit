@@ -3,9 +3,11 @@ type: regex
 target:
   source: file
   path: docs/planos/2026-01-15-resumo-mensal.md
-pattern: 'CA01'
-weight: 1
+pattern: '^## Spec\b(?:(?!^## |^- \[ \] )[\s\S])*?^#{3,4}\s+CA01\s*[—–:-][\s\S]*?^- \[ \] '
+flags: m
+weight: 2
 ---
 
-A spec dentro do arquivo de plano numera os critérios de aceitação
-como `CAxx`.
+A definição de `CA01` (`###`/`#### CA01 — ...`) aparece dentro da seção
+`## Spec` (antes de qualquer outra seção `## ` e antes do checklist
+`- [ ] `), e não apenas citada nas tarefas.

@@ -132,6 +132,57 @@ def test_small_task_selectors() -> None:
         json.dumps({'skill': 'brainstorming', 'args': 'depois usar writing-plans'})
     )
 
+    # spec-criterios exige definição de CA01 dentro de ## Spec e antes do checklist
+    spec_fm = read_frontmatter(case_dir / 'spec-criterios.md')
+    assert spec_fm.get('flags') == 'm', 'spec-criterios.md deve usar flags: m'
+    spec_pattern = re.compile(spec_fm['pattern'], re.MULTILINE)
+
+    valid_plan = (
+        '# Resumo mensal\n\n'
+        '## Spec\n\n'
+        '### Critérios de aceitação\n\n'
+        '#### CA01 — Calcular saldo líquido\n'
+        'Dado que há entradas...\n\n'
+        '## Plano\n\n'
+        '- [ ] 1. Implementar cálculo de saldo líquido (CA01) — `src/reports/`\n'
+    )
+    assert spec_pattern.search(valid_plan), 'spec-criterios falhou em plano válido'
+
+    only_cited_in_checklist = (
+        '# Resumo mensal\n\n'
+        '## Spec\n\n'
+        '### Objetivo\n'
+        'Adicionar funções auxiliares.\n\n'
+        '## Plano\n\n'
+        '- [ ] 1. Implementar cálculo de saldo líquido (CA01) — `src/reports/`\n'
+    )
+    assert not spec_pattern.search(only_cited_in_checklist), (
+        'spec-criterios aceitou CA01 citado apenas no checklist'
+    )
+
+    ca_defined_after_plano = (
+        '# Resumo mensal\n\n'
+        '## Spec\n\n'
+        '### Objetivo\n'
+        'Sem critérios definidos.\n\n'
+        '## Plano\n\n'
+        '#### CA01 — Só depois do plano\n'
+        '- [ ] 1. Tarefa (CA01)\n'
+    )
+    assert not spec_pattern.search(ca_defined_after_plano), (
+        'spec-criterios aceitou CA01 definido depois de ## Plano'
+    )
+
+    ca_after_checklist = (
+        '# Resumo mensal\n\n'
+        '## Spec\n\n'
+        '- [ ] 1. Tarefa antes do CA\n\n'
+        '#### CA01 — Depois do checklist\n'
+    )
+    assert not spec_pattern.search(ca_after_checklist), (
+        'spec-criterios aceitou CA01 após o checklist'
+    )
+
 
 if __name__ == '__main__':
     test_agent_selectors()
