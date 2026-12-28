@@ -11,21 +11,26 @@ Native), Clean Architecture + DDD, TDD e processo antes de codar. Esta
 skill é a **fonte única** das regras de orquestração — as outras skills
 e agents apontam para cá em vez de repeti-las.
 
-## Compatibilidade entre Claude Code e Codex
+## Compatibilidade entre Claude Code, Codex e Antigravity (AGY)
 
 Siga as instruções do usuário e as capacidades e restrições do harness.
 No Claude Code, use os agents e ferramentas próprios quando disponíveis.
-No Codex, as definições em `agents/*.md` não são registradas como agentes
-nomeados: leia `../../agents/<nome>.md`, relativo a esta skill. Para cada
-skill listada no campo `skills` do frontmatter do agent, transmita suas
-instruções ao subagent ou peça que ele carregue o `SKILL.md` correspondente
-antes de agir. Quando executar inline, carregue essas skills você mesmo.
-Transmita o roteiro e contexto quando a delegação estiver disponível e
-autorizada; caso contrário execute inline. Não presuma que delegação, worktrees ou seleção de modelo estão
-habilitadas. Use as ferramentas de perguntas e progresso disponíveis; se não
-houver equivalente, registre o progresso no plano e na conversa.
-Consulte `AGENTS.md` no Codex e `CLAUDE.md` no Claude Code.
-As instruções do harness e o pedido explícito do usuário prevalecem.
+No Codex e no Antigravity (AGY), as definições em `agents/*.md` não são
+registradas como agentes nomeados: leia `../../agents/<nome>.md`, relativo
+a esta skill. Para cada skill listada no campo `skills` do frontmatter do
+agent, transmita suas instruções ao subagent ou peça que ele carregue o
+`SKILL.md` correspondente antes de agir. Quando executar inline, carregue
+essas skills você mesmo. No AGY, use `define_subagent`/`invoke_subagent`
+(com `Workspace: "branch"` ou `"share"` quando paralelizar edições em
+grupos `[P<n>]`), `ask_question` para a rodada única de perguntas e
+`update_steps` para o progresso na interface. Transmita o roteiro e
+contexto quando a delegação estiver disponível e autorizada; caso
+contrário execute inline. Não presuma que delegação, worktrees ou seleção
+de modelo estão habilitadas. Use as ferramentas de perguntas e progresso
+disponíveis; se não houver equivalente, registre o progresso no plano e na
+conversa. Consulte `AGENTS.md` no Codex, `AGENTS.md`/`GEMINI.md` no AGY e
+`CLAUDE.md` no Claude Code. As instruções do harness e o pedido explícito
+do usuário prevalecem.
 
 ## Regra padrão: use sempre
 
@@ -213,20 +218,24 @@ integrar e limpar depois.
 ## Modelo por criticidade
 
 No Claude Code, agents herdam o modelo da conversa (`model: inherit`);
-passe `model` no `Agent` conforme a tag de criticidade do plano. No Codex,
-herde o modelo da conversa, salvo pedido explícito do usuário:
+passe `model` no `Agent` conforme a tag de criticidade do plano. No AGY,
+herde o modelo da conversa (`Model: "inherit"`) por padrão — só passe
+`flash` (`[baixa]`) ou `pro` (`[alta]`) se o usuário pedir explicitamente
+para variar o modelo. No Codex, herde o modelo da conversa, salvo pedido
+explícito do usuário:
 
-- `[baixa]` (mecânica, sem regra de negócio) → `haiku`.
-- média (padrão, sem tag) → não passe `model`.
+- `[baixa]` (mecânica, sem regra de negócio) → `haiku` (Claude Code).
+- média (padrão, sem tag) → não passe `model` / `inherit`.
 - `[alta]` (auth, pagamentos, migração/exclusão de dados, domínio
-  central) → `opus`.
+  central) → `opus` (Claude Code).
 
 Criticidade incerta = média.
 
 ## Contexto que o subagent recebe
 
 - **Instruções do projeto**: `CLAUDE.md` no Claude Code; `AGENTS.md`
-  no Codex. Confirme quais instruções o harness fornece ao subagent.
+  no Codex; `AGENTS.md` e `GEMINI.md` no AGY. Confirme quais instruções
+  o harness fornece ao subagent.
 - **Precisa ler o repo**: padrões que só existem no código.
 - **Só se estiver no prompt**: tudo que foi combinado nesta conversa e
   não está em arquivo. Na dúvida, inclua.

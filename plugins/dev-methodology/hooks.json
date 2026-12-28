@@ -1,0 +1,16 @@
+{
+  "block-attribution": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./hooks/block-attribution-agy.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

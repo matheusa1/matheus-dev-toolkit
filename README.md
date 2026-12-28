@@ -1,6 +1,6 @@
 # matheus-toolkit
 
-Marketplace pessoal de plugins para o Claude Code e para o Codex CLI.
+Marketplace pessoal de plugins para Claude Code, Codex CLI e Antigravity (AGY).
 
 ## Plugins
 
@@ -96,14 +96,16 @@ iniciar os checks. [Permissões do token padrão no GitHub Actions](https://docs
 claude plugin validate .
 claude plugin validate plugins/dev-methodology
 python3 scripts/validate-codex-plugin.py
+python3 scripts/validate-agy-plugin.py
 sh scripts/test-block-attribution.sh
 ```
 
 O CI (`.github/workflows/validate.yml`) roda isso em todo pull
 request, junto com a checagem dos JSON, das versões Claude Code ×
 Codex iguais, da entrada no CHANGELOG e das skills pré-carregadas pelos
-agents, além do marketplace, hooks e metadados das skills do Codex, e
-dos testes do hook que bloqueia atribuição em commit e PR.
+agents, além do marketplace, hooks e metadados das skills do Codex, da
+estrutura de plugin nativo do Antigravity (AGY), e dos testes dos hooks
+que bloqueiam atribuição em commit e PR.
 Mudou uma regra do fluxo? Rode também as evals do plugin (ver
 "Evals" no README do plugin).
 
@@ -160,3 +162,42 @@ explicitamente no início da tarefa. Inicie uma nova conversa após instalar.
 O caminho de `source.path` do marketplace é relativo à raiz do repositório.
 Depois de alterar o plugin, atualize a instalação e reinicie o aplicativo
 para carregar a cópia atualizada.
+
+## Antigravity (AGY)
+
+O plugin `plugins/dev-methodology` também é um plugin nativo do
+Antigravity (`plugin.json`, `hooks.json`, `rules/AGENTS.md` e `skills/`).
+
+### Instalar / ativar globalmente
+
+Clone este repositório em um caminho fixo da máquina e registre a pasta
+`plugins` no `~/.gemini/config/plugins.json`:
+
+```json
+{
+  "entries": [
+    {
+      "path": "/caminho/para/matheus-dev-toolkit/plugins"
+    }
+  ]
+}
+```
+
+Para ativar só em um projeto específico, coloque o mesmo JSON em
+`.agents/plugins.json` na raiz do projeto (com caminho absoluto ou
+relativo à raiz do repositório).
+
+### Compatibilidade e limitações
+
+- **Skills**: todas as 12 skills em `skills/*/SKILL.md` são descobertas
+  automaticamente.
+- **Regra sempre ativa**: `rules/AGENTS.md` é carregada automaticamente
+  enquanto o plugin estiver ativo, instruindo o agente a carregar
+  `using-dev-methodology` e a não incluir atribuição em commits/PRs/MRs.
+- **Hook de bloqueio**: `hooks.json` na raiz do plugin registra o
+  `PreToolUse` em `run_command` (`hooks/block-attribution-agy.sh`), que
+  retorna `{"decision":"deny","reason":"..."}` no `stdout` quando detecta
+  atribuição em `git commit`, `gh pr` ou `glab mr`.
+- **Subagents**: assim como no Codex, os roteiros em `agents/*.md` são
+  lidos sob demanda e repassados via `define_subagent` / `invoke_subagent`
+  ou executados inline.

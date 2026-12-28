@@ -71,8 +71,8 @@ por tarefa, ou poucos ciclos).
    domínio central; baixa é para tarefa mecânica sem lógica de negócio
    (ex: ajuste de string, tipagem). Essa tag é o que a skill
    `using-dev-methodology` ("Modelo por criticidade") usa para decidir
-   como selecionar o modelo no Claude Code; no Codex, herde o modelo da
-   conversa salvo pedido explícito do usuário.
+   como selecionar o modelo no Claude Code; no Codex e no AGY, herde o
+   modelo da conversa salvo pedido explícito do usuário.
 5. **Apresente como checklist markdown**, por exemplo:
 
    ```markdown
@@ -87,7 +87,7 @@ por tarefa, ou poucos ciclos).
    (`[P1]`), ambas com criticidade média (sem tag). A tarefa 4 depende
    das duas, fica fora do grupo paralelo, e é `[alta]` porque valida
    pagamento — no Claude Code o agente de implementação/revisão usa
-   `opus`; no Codex, herda o modelo salvo pedido explícito.
+   `opus`; no Codex e no AGY, herda o modelo salvo pedido explícito.
 
 6. **Salve o plano em arquivo**, não só na conversa:
    `docs/planos/AAAA-MM-DD-nome-tarefa.md`, usando a data atual e o
@@ -142,8 +142,9 @@ por tarefa, ou poucos ciclos).
 ## Rastreie o progresso no harness
 
 Assim que o plano for confirmado, use `TaskCreate`/`TaskUpdate` no Claude
-Code ou ferramentas equivalentes disponíveis no Codex. Se não existirem,
-mantenha o checklist do arquivo atualizado e informe o progresso na conversa.
+Code, `update_steps` no AGY ou ferramentas equivalentes disponíveis no
+Codex. Se não existirem, mantenha o checklist do arquivo atualizado e
+informe o progresso na conversa.
 
 - Crie uma task por item do checklist, na mesma ordem/dependência do
   plano.
