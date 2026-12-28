@@ -5,6 +5,36 @@ duas manifests (`.claude-plugin/plugin.json` e
 `.codex-plugin/plugin.json`), que sobem sempre juntas. O Release Please
 atualiza este arquivo e os manifestos no PR de release.
 
+## [1.1.0](https://github.com/matheusa1/matheus-dev-toolkit/compare/v1.0.1...v1.1.0) (2026-12-28)
+
+
+### Features
+
+* ✨ adiciona limite de iterações (circuit breaker) nos loops de revisão e QA ([874cdae](https://github.com/matheusa1/matheus-dev-toolkit/commit/874cdaeec104598e0d4de38473f3a3a27a233536))
+* ✨ persiste decisões da rodada única no arquivo de plano ([5e16542](https://github.com/matheusa1/matheus-dev-toolkit/commit/5e1654234729545c83f624fc4a770c51db83726c))
+* **adicionar-limite-de-iteracoes-circuit-breaker-no:** ✨ adiciona limite de iterações nos gates de revisão e QA ([ef93433](https://github.com/matheusa1/matheus-dev-toolkit/commit/ef934330d1df5972b246149e0de5f44d9452c8b7))
+* **agents:** ✨ torna agents autossuficientes para carregamento de skills ([90e70ce](https://github.com/matheusa1/matheus-dev-toolkit/commit/90e70cef49d4a6573536643a73643f9a465fe822))
+* **agy-support:** ✨ adiciona suporte nativo ao Antigravity (AGY) ([7754e65](https://github.com/matheusa1/matheus-dev-toolkit/commit/7754e65078ae73ee706e2014d2fed1f7704b8e6b))
+* **agy-support:** ✨ adiciona suporte nativo ao Antigravity (AGY) ([f18109c](https://github.com/matheusa1/matheus-dev-toolkit/commit/f18109c614170e3cf852cc2375f8328f2b9b05db))
+* **dispensar-cts-xray-e-execucao-em-app-em-tarefas:** ✨ dispensa CTs Xray e execução em app em tarefas pequenas puramente internas ([04a8f61](https://github.com/matheusa1/matheus-dev-toolkit/commit/04a8f615fcc1863e9b6ef7310d08ce267c193973))
+* **dispensar-cts-xray-e-execucao-em-app-em-tarefas:** ✨ dispensa CTs Xray e execução em app em tarefas pequenas puramente internas ([44b9d44](https://github.com/matheusa1/matheus-dev-toolkit/commit/44b9d4485b5fc82027a0760031c06b15c4d13908))
+* **persistir-decisoes-da-rodada-unica-no-arquivo-de:** ✨ persiste decisões da rodada única no arquivo de plano ([68ebb02](https://github.com/matheusa1/matheus-dev-toolkit/commit/68ebb02717810bea93cfcc3b883e6c2f472a6dea))
+* **tornar-agents-autossuficientes-para-carregamento:** ✨ torna agents autossuficientes para carregamento de skills ([0c6c917](https://github.com/matheusa1/matheus-dev-toolkit/commit/0c6c9179ace86edf08271d5fcaf1e6140026666e))
+
+
+### Bug Fixes
+
+* **agy-support:** 🐛 ignora comentários de shell antes de detectar heredocs ([181ff7c](https://github.com/matheusa1/matheus-dev-toolkit/commit/181ff7c0e3dd028a19f286ecad6c1d8a870759db))
+* **agy-support:** 🐛 rastreia início de palavra respeitando escapes no hook do AGY ([7e7b31d](https://github.com/matheusa1/matheus-dev-toolkit/commit/7e7b31d971668518b1a031b030de313794138663))
+* **agy-support:** 🐛 trata continuação de linha e heredoc literal no hook do AGY ([cd798e8](https://github.com/matheusa1/matheus-dev-toolkit/commit/cd798e8e3b4802d06719e728759d4d27a1ab76c7))
+* **agy-support:** 🐛 usa parser JSON e ancora comando no hook do AGY ([48645b6](https://github.com/matheusa1/matheus-dev-toolkit/commit/48645b6c4b1731fb29b11951b1dd7b0889c1516d))
+* **agy-support:** 🐛 usa python3 com shlex no hook de bloqueio do AGY ([2a188dd](https://github.com/matheusa1/matheus-dev-toolkit/commit/2a188ddea918899ebfdfc48d10f99f89c42ae762))
+* **dispensar-cts-xray-e-execucao-em-app-em-tarefas:** 🐛 cobre pedido explícito, spec pronta e reclassificação na dispensa de CTs ([10a2fac](https://github.com/matheusa1/matheus-dev-toolkit/commit/10a2facb66cbaab2d77767e2f88d07fd4bba3a8a))
+* **explicitar-impacto-de-sem-commit-no-paralelismo:** 🐛 exige grupo paralelo compilável ao fechar no planejamento ([0d8cb44](https://github.com/matheusa1/matheus-dev-toolkit/commit/0d8cb441485336986d29bb34edae756ffc4fe4cd))
+* **explicitar-impacto-de-sem-commit-no-paralelismo:** 🐛 explicita impacto de Sem commit no paralelismo e exige typecheck/build ([2bc4f42](https://github.com/matheusa1/matheus-dev-toolkit/commit/2bc4f42a75b465470ac27afcdd6cbb2df03d356b))
+* **explicitar-impacto-de-sem-commit-no-paralelismo:** 🐛 explicita impacto de Sem commit no paralelismo e exige typecheck/build ([c28cdda](https://github.com/matheusa1/matheus-dev-toolkit/commit/c28cdda5d3efc01acce75b8edcba85008b0bc193))
+* **tornar-agents-autossuficientes-para-carregamento:** 🐛 exige caminho resolvível do plugin e rejeita YAML inline em skills ([a33295e](https://github.com/matheusa1/matheus-dev-toolkit/commit/a33295e1352524dcc23106922e75f60343f69ffe))
+
 ## [1.0.1](https://github.com/matheusa1/matheus-dev-toolkit/compare/v1.0.0...v1.0.1) (2026-12-20)
 
 
