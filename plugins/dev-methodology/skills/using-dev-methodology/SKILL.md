@@ -106,7 +106,8 @@ confirmada normalmente é trivial ou pequeno.
       `parceiro-tdd`). Nunca implementação antes de teste falhando.
    b. **Code review** → `code-review-gate` (inline ou agent
       `revisor-arquiteto`), sempre com o diff **restrito à tarefa**
-      (ver "Diff da tarefa"). Crítico bloqueia a próxima tarefa.
+      (ver "Diff da tarefa"). Crítico bloqueia a próxima tarefa
+      (sujeito ao "Limite de iterações (circuit breaker)").
       **Só se for "Diff de UI"** (ver abaixo), entram também os
       revisores especialistas `revisor-acessibilidade` e
       `revisor-responsividade`.
@@ -116,7 +117,8 @@ confirmada normalmente é trivial ou pequeno.
 4. **Módulo novo em TypeScript** → `clean-architecture-scaffold`
    (inline ou agent `gerador-modulo`).
 5. **Fim do plano** → comparação com a spec (inline ou agent
-   `revisor-conformidade`, recomendado). Feature pronta só sem crítico.
+   `revisor-conformidade`, recomendado). Feature pronta só sem crítico
+   (sujeito ao "Limite de iterações (circuit breaker)").
    5b. **Execução dos casos de teste** → agent `executor-casos-teste`
       (quando a delegação não estiver disponível ou autorizada: inline,
       seguindo o mesmo roteiro do agent), sempre (pequena e grande), depois da
@@ -125,7 +127,8 @@ confirmada normalmente é trivial ou pequeno.
       Matheus aceitar o comportamento, atualize a spec, refaça os casos
       afetados só a partir dela, ajuste no plano os `CAxx` de cada
       tarefa, repita a conformidade e execute os casos de novo.
-      Feature pronta só sem CT falhando; CT "não executado" vai como
+      Feature pronta só sem CT falhando (sujeito ao "Limite de
+      iterações (circuit breaker)"); CT "não executado" vai como
       pendência manual no relatório final.
 6. **Documentação final** (obrigatória) → `documentacao-implementacao`,
    sempre, como última etapa (ver "Documentação final"). Sem ela a
@@ -176,14 +179,72 @@ As respostas da rodada única não devem ficar só na memória da conversa:
   `Conformidade` e `Branch base` (formato em `writing-plans`). Se o
   Matheus mudar alguma preferência durante a execução, atualize o
   cabeçalho no arquivo.
-- **Ler ao retomar**: ao continuar um plano existente após compactação
-  de contexto ou em outra sessão, leia esse cabeçalho (junto com o
-  checklist) antes de qualquer ação e siga as decisões registradas
-  **sem perguntar novamente**.
-- **Lacuna ou override**: só pergunte os campos ausentes se o plano
-  existente não tiver o cabeçalho ou estiver incompleto; se o Matheus
-  informar uma preferência diferente na retomada, atualize o cabeçalho
-  e aplique o novo valor.
+- **Confirmar aprovação antes de retomar**: como `writing-plans` salva
+  o arquivo antes da rodada única, existir um arquivo em `docs/planos/`
+  não prova que o plano foi aprovado. Só retome a execução com
+  evidência de aprovação (cabeçalho `## Decisões de execução` já
+  gravado, tarefas já iniciadas/concluídas ou confirmação explícita do
+  Matheus). Sem essa evidência — inclusive quando o cabeçalho faltar
+  por interrupção antes da confirmação —, não comece a implementar:
+  peça a aprovação do plano/spec junto apenas das preferências ainda
+  desconhecidas e grave o cabeçalho ao confirmar.
+- **Ler e persistir lacunas na retomada**: em um plano já aprovado
+  retomado após compactação de contexto ou em outra sessão, leia o
+  cabeçalho `## Decisões de execução` antes de agir e reutilize as
+  decisões registradas **sem perguntar novamente**. Se o cabeçalho
+  estiver ausente ou incompleto, pergunte apenas os campos faltantes e
+  **crie ou atualize imediatamente** o cabeçalho no arquivo com todos
+  os valores recuperados/confirmados (o mesmo vale se o Matheus
+  informar uma preferência diferente na retomada).
+- **Reconciliar checklist com o Git**: antes de iniciar o próximo item
+  pendente (sobretudo tarefas dependentes), verifique o estado real do
+  repositório (`git status`, `git log` e `git worktree list` quando
+  houver grupos `[P<n>]`). Se uma tarefa anterior ainda tiver worktree
+  não integrada, commit pendente (com `Commit: por tarefa`) ou
+  alterações inacabadas, conclua a integração/commit — ou ajuste o
+  checklist para refletir o estado real — antes de avançar.
+
+## Limite de iterações (circuit breaker)
+
+Os gates de revisão e validação (`code-review-gate` — incluindo os
+revisores de UI quando disparados —, `revisor-conformidade` e
+`executor-casos-teste`) têm um teto explícito para evitar loops de
+ping-pong em código legado ou requisitos com trade-offs:
+
+- **Limite por gate**: **máximo 2 tentativas de correção** após o
+  primeiro achado crítico (`🔴`) ou CT falhando (`❌`) — ou seja:
+  avaliação inicial → tentativa 1 de correção + reavaliação →
+  tentativa 2 de correção + reavaliação.
+- **Escopo do contador**: independente por gate (cada tarefa no
+  `code-review-gate` tem seu próprio limite; `revisor-conformidade` e
+  `executor-casos-teste` têm os seus).
+- **Ao atingir o limite**: se **qualquer** achado crítico (`🔴`) ou CT
+  falhando (`❌`) aparecer na reavaliação após a 2ª tentativa de
+  correção — seja o bloqueio original ou um novo introduzido na
+  correção —, **pare automaticamente** (não inicie uma 3ª correção) e
+  escale para o Matheus com:
+  1. **Resumo do impasse**: qual gate bloqueou, quais achados críticos
+     (`🔴`) ou `CTxx`/`CAxx` permanecem (ou surgiram) e o que foi
+     tentado nas 2 rodadas.
+  2. **Arquivos envolvidos**: caminhos com `arquivo:linha` (e spec/CT
+     afetados, quando aplicável).
+  3. **Opções objetivas de decisão**: caminhos concretos para destravar
+     (ex.: aceitar o trade-off e seguir, ajustar a spec/CT, autorizar
+     nova rodada com orientação explícita ou intervir manualmente).
+- **Retomada**: só avance ou volte a editar após a decisão do Matheus:
+  - Se ele **autorizar nova rodada** com direção explícita, o gate
+    **continua bloqueado** até corrigir e reavaliar (o contador
+    reinicia para aquela direção).
+  - No **`code-review-gate`** (e na conformidade quando for trade-off
+    aceito sem divergência em CT), só considere o gate liberado/tarefa
+    concluída com pendência quando o Matheus **aceitar explicitamente o
+    crítico específico**, registrando a decisão no plano (ou na spec,
+    se for decisão de escopo).
+  - No **`executor-casos-teste` (passo 5b)**, aceitar o comportamento
+    divergente **não libera o gate imediatamente**: inicia o fluxo do
+    passo 5b (atualizar a spec, refazer os CTs afetados, ajustar os
+    `CAxx` no plano, repetir a conformidade e re-executar os CTs; o
+    contador reinicia para essa nova validação).
 
 ## Documentação final
 
@@ -275,9 +336,10 @@ saída de ferramenta:
 
 - Tarefa trivial → direto ao ponto (ver "Tamanho da tarefa").
 - Spec/plano já dados pelo Matheus → confirme e siga, sem refazer.
-- Retomada de plano existente em `docs/planos/` → leia o cabeçalho
-  `## Decisões de execução` e o checklist, e siga do próximo item
-  pendente sem repetir a rodada única.
+- Retomada de plano já aprovado em `docs/planos/` → leia o cabeçalho
+  `## Decisões de execução`, reconcilie o checklist com o Git e siga do
+  próximo item pendente sem repetir a rodada única (ver "Persistência e
+  retomada").
 - Pedido explícito para pular uma etapa → respeite naquela tarefa.
 
 ## Progresso na interface

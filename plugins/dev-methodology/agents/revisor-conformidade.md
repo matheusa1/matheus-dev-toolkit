@@ -58,6 +58,14 @@ implementação (mudança de escopo combinada no meio do caminho), reporte
 isso como observação, não como crítico, e sugira atualizar o arquivo de
 spec para refletir a decisão.
 
+O ciclo de correção e reavaliação segue a regra de "Limite de
+iterações (circuit breaker)" em `dev-methodology:using-dev-methodology`
+(máximo 2 tentativas de correção após o primeiro crítico; havendo
+qualquer crítico na reavaliação após a 2ª tentativa, inclusive novo, o
+orquestrador para e escala ao usuário). Se identificar que um achado
+recorrente decorre de trade-off ou ambiguidade da spec, sinalize isso
+explicitamente no relatório para facilitar a decisão.
+
 Se tudo estiver conforme, diga isso diretamente em vez de forçar
 achados para parecer minucioso.
 
