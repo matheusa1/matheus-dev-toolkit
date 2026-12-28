@@ -105,7 +105,8 @@ confirmada normalmente é trivial ou pequeno.
       `parceiro-tdd`). Nunca implementação antes de teste falhando.
    b. **Code review** → `code-review-gate` (inline ou agent
       `revisor-arquiteto`), sempre com o diff **restrito à tarefa**
-      (ver "Diff da tarefa"). Crítico bloqueia a próxima tarefa.
+      (ver "Diff da tarefa"). Crítico bloqueia a próxima tarefa
+      (sujeito ao "Limite de iterações (circuit breaker)").
       **Só se for "Diff de UI"** (ver abaixo), entram também os
       revisores especialistas `revisor-acessibilidade` e
       `revisor-responsividade`.
@@ -115,7 +116,8 @@ confirmada normalmente é trivial ou pequeno.
 4. **Módulo novo em TypeScript** → `clean-architecture-scaffold`
    (inline ou agent `gerador-modulo`).
 5. **Fim do plano** → comparação com a spec (inline ou agent
-   `revisor-conformidade`, recomendado). Feature pronta só sem crítico.
+   `revisor-conformidade`, recomendado). Feature pronta só sem crítico
+   (sujeito ao "Limite de iterações (circuit breaker)").
    5b. **Execução dos casos de teste** → agent `executor-casos-teste`
       (quando a delegação não estiver disponível ou autorizada: inline,
       seguindo o mesmo roteiro do agent), sempre (pequena e grande), depois da
@@ -124,7 +126,8 @@ confirmada normalmente é trivial ou pequeno.
       Matheus aceitar o comportamento, atualize a spec, refaça os casos
       afetados só a partir dela, ajuste no plano os `CAxx` de cada
       tarefa, repita a conformidade e execute os casos de novo.
-      Feature pronta só sem CT falhando; CT "não executado" vai como
+      Feature pronta só sem CT falhando (sujeito ao "Limite de
+      iterações (circuit breaker)"); CT "não executado" vai como
       pendência manual no relatório final.
 6. **Documentação final** (obrigatória) → `documentacao-implementacao`,
    sempre, como última etapa (ver "Documentação final"). Sem ela a
@@ -164,6 +167,35 @@ Regras:
   agent na primeira vez que forem necessárias, e a resposta vale para
   o resto da conversa.
 - `brainstorming` é sempre inline.
+
+## Limite de iterações (circuit breaker)
+
+Os gates de revisão e validação (`code-review-gate` — incluindo os
+revisores de UI quando disparados —, `revisor-conformidade` e
+`executor-casos-teste`) têm um teto explícito para evitar loops de
+ping-pong em código legado ou requisitos com trade-offs:
+
+- **Limite por gate**: **máximo 2 tentativas de correção** após o
+  primeiro achado crítico (`🔴`) ou CT falhando (`❌`) — ou seja:
+  avaliação inicial → tentativa 1 de correção + reavaliação →
+  tentativa 2 de correção + reavaliação.
+- **Escopo do contador**: independente por gate (cada tarefa no
+  `code-review-gate` tem seu próprio limite; `revisor-conformidade` e
+  `executor-casos-teste` têm os seus).
+- **Ao atingir o limite**: se o achado crítico ou CT falhando persistir
+  após a 2ª tentativa de correção, **pare automaticamente** (não inicie
+  uma 3ª correção) e escale para o Matheus com:
+  1. **Resumo do impasse**: qual gate bloqueou, qual achado crítico
+     (`🔴`) ou `CTxx`/`CAxx` continua falhando e o que foi tentado nas
+     2 rodadas.
+  2. **Arquivos envolvidos**: caminhos com `arquivo:linha` (e spec/CT
+     afetados, quando aplicável).
+  3. **Opções objetivas de decisão**: caminhos concretos para destravar
+     (ex.: aceitar o trade-off e seguir, ajustar a spec/CT, autorizar
+     nova rodada com orientação explícita ou intervir manualmente).
+- **Retomada**: só avance ou volte a editar após a decisão do Matheus.
+  Se ele autorizar nova rodada com direção explícita, o contador
+  reinicia para aquela decisão.
 
 ## Documentação final
 

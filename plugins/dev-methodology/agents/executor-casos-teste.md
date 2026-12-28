@@ -54,6 +54,12 @@ Ao ser invocado:
    o observado e o `CAxx` afetado. Se o caso de teste parecer errado
    em relação à spec (não ao código), reporte como observação.
 
+O ciclo de correção e re-execução dos CTs segue a regra de "Limite de
+iterações (circuit breaker)" em `dev-methodology:using-dev-methodology`
+(máximo 2 tentativas de correção após a primeira falha; persistindo CT
+falhando, o orquestrador para e escala ao usuário em vez de repetir o
+loop indefinidamente).
+
 Encerre a aplicação e qualquer processo que você iniciou.
 
 Responda sempre em português do Brasil, independente do idioma usado
