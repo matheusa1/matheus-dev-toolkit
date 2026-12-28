@@ -112,10 +112,19 @@ tarefa" em `using-dev-methodology`), não crie arquivo em
   esperado) um nível de título abaixo (`###` para as seções, `####`
   para cada CA). Pode ser enxuta, mas os CAs continuam em
   Dado/quando/então.
-- Gere os casos de teste (`casos-de-teste`, arquivo próprio em
+- **Com mudança de comportamento observável (API ou UI)**: gere os
+  casos de teste (`casos-de-teste`, arquivo próprio em
   `docs/casos-teste/`) e siga direto para `writing-plans`, que
   acrescenta o checklist no mesmo arquivo e faz **uma** confirmação
   para spec + casos de teste + plano.
+- **Puramente interna** (ex.: refactor localizado, ajuste de
+  infraestrutura/configuração ou otimização sem mudança de
+  comportamento observável de API ou tela): dispense `casos-de-teste`
+  e siga direto para `writing-plans`, que acrescenta o checklist no
+  mesmo arquivo e faz **uma** confirmação para spec + plano (testes
+  automatizados + `code-review-gate` + conformidade inline bastam como
+  validação). Na dúvida se há mudança observável de API ou UI, gere os
+  casos de teste.
 
 ## Regras
 

@@ -12,8 +12,11 @@ que não existem em nenhuma outra skill.
 O tamanho da tarefa define o fluxo: trivial vai direto ao código;
 pequena junta spec e plano num arquivo com uma confirmação, com os
 casos de teste (`dev-methodology:casos-de-teste`) gerados logo após a
-spec e executados no fim (agent `executor-casos-teste`) e
-documentação final obrigatória; grande
+spec e executados no fim (agent `executor-casos-teste`) quando houver
+mudança de comportamento observável (API ou UI) — dispensados em
+tarefas pequenas puramente internas (onde testes automatizados +
+`code-review-gate` + conformidade inline bastam) — e documentação final
+obrigatória; grande
 segue `dev-methodology:brainstorming` → `dev-methodology:casos-de-teste`
 → `dev-methodology:writing-plans`
 → (`dev-methodology:test-driven-development` +

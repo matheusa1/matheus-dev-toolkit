@@ -69,17 +69,21 @@ comando que tentar incluir; se ele bloquear, refaça sem a atribuição.
 ## Tamanho da tarefa define o fluxo
 
 Antes de qualquer etapa, classifique o pedido e diga em uma linha qual
-tamanho escolheu e por quê (ex: "Tratei como **pequena**: 2 tarefas no
-mesmo módulo, sem mudança de contrato — se quiser o fluxo completo, me
-diga"). O Matheus pode reclassificar a qualquer momento.
+tamanho escolheu e por quê (ex: "Tratei como **pequena** (puramente
+interna): 2 tarefas no mesmo módulo, sem mudança observável de API ou
+tela — se quiser o fluxo completo, me diga"). O Matheus pode
+reclassificar a qualquer momento.
 
 | Tamanho | Quando | Fluxo |
 |---|---|---|
 | **Trivial** | typo, ajuste de string/config, mudança de 1 a poucas linhas óbvias, sem lógica nova | Direto ao código. Sem spec, plano ou pergunta. Rode o teste/lint relacionado e revise você mesmo o diff antes de reportar. |
-| **Pequena** | até ~3 tarefas, um módulo, sem decisão arquitetural nova nem mudança de contrato público, nenhuma tarefa `[alta]` | Spec + plano **num único arquivo** (`docs/planos/`), casos de teste em `docs/casos-teste/` logo após a spec, **uma** confirmação com as perguntas juntas. Depois passo 3 normal. Conformidade final inline, checando cada `CAxx` da seção `## Spec` do arquivo, e execução dos casos de teste (passo 5b) e documentação final (passo 6). |
+| **Pequena** (com mudança observável de API ou UI) | até ~3 tarefas, um módulo, sem decisão arquitetural nova nem mudança de contrato público, nenhuma tarefa `[alta]`, com mudança de comportamento observável em API ou tela | Spec + plano **num único arquivo** (`docs/planos/`), casos de teste em `docs/casos-teste/` logo após a spec, **uma** confirmação com as perguntas juntas. Depois passo 3 normal. Conformidade final inline, checando cada `CAxx` da seção `## Spec` do arquivo, execução dos casos de teste (passo 5b) e documentação final (passo 6). |
+| **Pequena** (puramente interna) | até ~3 tarefas, um módulo, sem decisão arquitetural nova nem mudança de contrato público, nenhuma tarefa `[alta]`, sem mudança de comportamento observável de API ou tela (ex.: refactor localizado, ajuste de infraestrutura/configuração ou otimização) | Spec + plano **num único arquivo** (`docs/planos/`), **uma** confirmação com as perguntas juntas. Dispensa casos de teste Xray (`docs/casos-teste/`) e execução em app rodando (`executor-casos-teste`, passo 5b): testes automatizados + `code-review-gate` + conformidade final inline (checando cada `CAxx` da seção `## Spec` do arquivo) são validação suficiente. Depois documentação final (passo 6). |
 | **Grande** | mais de ~3 tarefas, vários módulos, decisão arquitetural, contrato público novo/alterado, ou qualquer tarefa `[alta]` (auth, pagamentos, migração/exclusão de dados, domínio central) | Fluxo completo abaixo: spec e plano em arquivos separados, duas confirmações. |
 
-Na dúvida entre dois tamanhos, escolha o maior. Bug com causa raiz
+Na dúvida entre dois tamanhos, escolha o maior. Na dúvida se uma tarefa
+pequena altera comportamento observável de API ou UI, trate como mudança
+observável (gere e execute os casos de teste). Bug com causa raiz
 confirmada normalmente é trivial ou pequeno.
 
 ## Ordem do fluxo (tarefa grande)
@@ -118,8 +122,10 @@ confirmada normalmente é trivial ou pequeno.
    `revisor-conformidade`, recomendado). Feature pronta só sem crítico.
    5b. **Execução dos casos de teste** → agent `executor-casos-teste`
       (quando a delegação não estiver disponível ou autorizada: inline,
-      seguindo o mesmo roteiro do agent), sempre (pequena e grande), depois da
-      conformidade sem crítico.
+      seguindo o mesmo roteiro do agent), sempre em tarefa grande e em
+      tarefa pequena com mudança de comportamento observável (API ou
+      UI), depois da conformidade sem crítico. Dispensada em tarefa
+      pequena puramente interna (sem arquivo em `docs/casos-teste/`).
       CT que falhou = divergência: corrija (volta ao passo 3) ou, se o
       Matheus aceitar o comportamento, atualize a spec, refaça os casos
       afetados só a partir dela, ajuste no plano os `CAxx` de cada
@@ -174,7 +180,7 @@ rotas, comportamento de tela, impacto) a partir do diff real. É
 | Fluxo | Quando gerar |
 |---|---|
 | **Trivial** | Não gera. Só se o Matheus pedir. |
-| **Pequena** | Depois da conformidade inline e dos casos de teste executados. |
+| **Pequena** | Depois da conformidade inline (e dos casos de teste executados, quando houver mudança de comportamento observável de API ou UI). |
 | **Grande** | Depois da conformidade sem crítico e dos casos de teste executados. |
 | **Bug** | Depois da correção revisada (e commitada, se for o caso). |
 
@@ -276,7 +282,8 @@ Todos respondem em português do Brasil:
 - `gerador-modulo` — `clean-architecture-scaffold`.
 - `revisor-conformidade` — implementação vs. spec, no fim do plano.
 - `executor-casos-teste` — executa os casos de teste de
-  `docs/casos-teste/` (endpoints e telas), depois da conformidade.
+  `docs/casos-teste/` (endpoints e telas), depois da conformidade
+  (dispensado em tarefa pequena puramente interna).
 - `investigador-bugs` — causa raiz de bug relatado.
 
 Mensagem de commit não usa subagent: o orquestrador escreve.

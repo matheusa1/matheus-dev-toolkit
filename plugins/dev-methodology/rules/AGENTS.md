@@ -12,11 +12,14 @@ que não existem em nenhuma outra skill.
 
 Resumo do fluxo por tamanho da tarefa:
 - **Trivial**: direto ao código, rode testes/lint e revise o diff.
-- **Pequena**: spec + plano num único arquivo (`docs/planos/`), casos de
-  teste (`casos-de-teste`) logo após a spec, uma confirmação com todas
-  as perguntas, implementação, conformidade inline, execução dos casos
-  de teste (`executor-casos-teste`) e documentação final obrigatória
-  (`documentacao-implementacao`).
+- **Pequena**: spec + plano num único arquivo (`docs/planos/`), uma
+  confirmação com todas as perguntas, implementação, conformidade inline
+  e documentação final obrigatória (`documentacao-implementacao`).
+  Quando houver mudança de comportamento observável (API ou UI), inclui
+  também `casos-de-teste` logo após a spec e `executor-casos-teste`
+  depois da conformidade; em tarefas pequenas puramente internas, ambos
+  são dispensados (testes automatizados + `code-review-gate` +
+  conformidade inline são validação suficiente).
 - **Grande**: `brainstorming` → `casos-de-teste` → `writing-plans` →
   (`test-driven-development` ou `convencoes-frontend` +
   `code-review-gate` + `commit-conventions` por tarefa, grupos `[P<n>]`

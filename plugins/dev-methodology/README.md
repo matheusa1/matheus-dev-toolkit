@@ -15,7 +15,9 @@ plano ou TDD. Só não use se o Matheus pedir explicitamente para pular
 a metodologia naquela tarefa específica. Ver `using-dev-methodology`.
 
 O tamanho da tarefa define o fluxo: **trivial** vai direto ao código;
-**pequena** junta spec e plano num único arquivo com uma confirmação;
+**pequena** junta spec e plano num único arquivo com uma confirmação
+(dispensando CTs Xray e `executor-casos-teste` quando for puramente
+interna, sem mudança observável de API ou UI);
 **grande** segue o fluxo completo. Aprovação do plano, inline vs.
 subagent, commit por tarefa e revisão de conformidade são perguntados
 juntos, numa rodada única, e não se repetem durante a execução.
@@ -97,7 +99,8 @@ juntos, numa rodada única, e não se repetem durante a execução.
   - `executor-casos-teste` — no fim, depois da conformidade, executa
     os casos de teste de `docs/casos-teste/` contra a aplicação
     rodando (endpoints via HTTP, telas via navegador) e marca
-    divergências no próprio arquivo.
+    divergências no próprio arquivo (dispensado em tarefas pequenas
+    puramente internas).
   - `investigador-bugs` — investiga um bug relatado até a causa raiz
     confirmada, sem sair corrigindo por tentativa e erro.
 - **Hooks e regras**: no Claude Code, lembrete de sessão (`SessionStart`)
