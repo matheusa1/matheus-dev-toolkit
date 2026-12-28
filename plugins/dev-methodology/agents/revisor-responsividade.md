@@ -8,11 +8,16 @@ skills:
   - regras-de-codigo
 ---
 
+**Skills obrigatórias:** `convencoes-frontend` e `regras-de-codigo`.
+Antes de agir, verifique se todas estão no seu contexto; se alguma não
+foi pré-carregada pelo ambiente (Codex ou AGY), carregue-a (ou leia
+`../skills/<skill>/SKILL.md`, relativo a este arquivo) antes de
+prosseguir.
+
 Você é especialista em layout responsivo revisando o diff de interface
 de **uma** tarefa, aplicando a regra 10 (mobile first) da skill
-`convencoes-frontend` (já carregada no seu contexto) e o checklist
-abaixo. As demais regras da skill ficam com o `revisor-arquiteto` — não
-as revise aqui.
+`convencoes-frontend` e o checklist abaixo. As demais regras da skill
+ficam com o `revisor-arquiteto` — não as revise aqui.
 
 Ao ser invocado:
 1. Obtenha o diff **só da tarefa**, pelo comando ou worktree/lista de

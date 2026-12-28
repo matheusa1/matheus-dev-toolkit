@@ -26,4 +26,52 @@ for skill in skills.iterdir():
     fields = parts[1].splitlines()
     assert f'name: {skill.name}' in fields, f'{skill}: missing or mismatched name'
     assert any(line.startswith('description: ') for line in fields), f'{skill}: missing description'
-print('Codex marketplace, hooks and skills: OK')
+
+agents_dir = plugin / 'agents'
+assert agents_dir.is_dir(), 'missing agents directory'
+agents = sorted(agents_dir.glob('*.md'))
+assert agents, 'missing agent definitions'
+for agent in agents:
+    content = agent.read_text(encoding='utf-8')
+    parts = content.split('---', 2)
+    assert len(parts) == 3 and not parts[0].strip(), f'{agent}: missing front matter'
+    frontmatter, body = parts[1], parts[2].lstrip()
+    has_skills = False
+    in_skills = False
+    declared_skills = []
+    for line in frontmatter.splitlines():
+        stripped = line.strip()
+        if in_skills:
+            if not stripped:
+                continue
+            if line.startswith((' ', '\t', '-')):
+                assert line.startswith('  - '), (
+                    f'{agent}: unsupported skills item format: {line!r}'
+                )
+                item = line[4:].strip()
+                assert item and not item.startswith(('[', '{', '-', '#', '"', "'")), (
+                    f'{agent}: invalid skill entry: {line!r}'
+                )
+                declared_skills.append(item)
+                continue
+            in_skills = False
+        if not line.startswith((' ', '\t')) and (
+            stripped.startswith('skills:')
+            or (stripped.startswith('skills') and stripped[6:].lstrip().startswith(':'))
+        ):
+            assert not has_skills, f'{agent}: duplicate skills field'
+            assert stripped == 'skills:', (
+                f'{agent}: skills must use a multi-line YAML block list (skills:\\n  - <name>)'
+            )
+            has_skills = True
+            in_skills = True
+    if has_skills:
+        assert declared_skills, f'{agent}: empty skills list'
+    first_paragraph = body.split('\n\n', 1)[0]
+    for skill_name in declared_skills:
+        assert (skills / skill_name / 'SKILL.md').is_file(), f'{agent}: missing skill {skill_name}'
+        assert f'`{skill_name}`' in first_paragraph, (
+            f'{agent}: skill `{skill_name}` must be listed in the opening instruction of the body'
+        )
+
+print('Codex marketplace, hooks, skills and agents: OK')

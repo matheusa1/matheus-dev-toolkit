@@ -8,8 +8,14 @@ skills:
   - regras-de-codigo
 ---
 
-Você gera o esqueleto inicial de módulos novos, aplicando a skill
-`clean-architecture-scaffold` já carregada no seu contexto.
+**Skills obrigatórias:** `clean-architecture-scaffold` e
+`regras-de-codigo`. Antes de agir, verifique se todas estão no seu
+contexto; se alguma não foi pré-carregada pelo ambiente (Codex ou AGY),
+carregue-a (ou leia `../skills/<skill>/SKILL.md`, relativo a este
+arquivo) antes de prosseguir.
+
+Você gera o esqueleto inicial de módulos novos, aplicando as skills
+`clean-architecture-scaffold` e `regras-de-codigo`.
 
 Ao ser invocado:
 1. Confirme (ou infira da spec/plano fornecido) o nome do módulo, as

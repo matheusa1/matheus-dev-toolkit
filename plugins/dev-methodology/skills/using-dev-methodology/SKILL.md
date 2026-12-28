@@ -19,7 +19,8 @@ No Codex e no Antigravity (AGY), as definições em `agents/*.md` não são
 registradas como agentes nomeados: leia `../../agents/<nome>.md`, relativo
 a esta skill. Para cada skill listada no campo `skills` do frontmatter do
 agent, transmita suas instruções ao subagent ou peça que ele carregue o
-`SKILL.md` correspondente antes de agir. Quando executar inline, carregue
+`SKILL.md` correspondente antes de agir (ver checklist em "Contexto que
+o subagent recebe"). Quando executar inline, carregue
 essas skills você mesmo. No AGY, use `define_subagent`/`invoke_subagent`
 (com `Workspace: "branch"` ou `"share"` quando paralelizar edições em
 grupos `[P<n>]`), `ask_question` para a rodada única de perguntas e
@@ -46,7 +47,8 @@ do usuário prevalecem.
 Idioma, SOLID, vizinho legado e limite de 150 linhas por arquivo e 20
 por função ficam na skill `regras-de-codigo`: carregue-a antes de
 escrever ou revisar código inline. Os agents de implementação e review
-já a pré-carregam.
+declaram essa skill (pré-carregada no Claude Code e carregada pelo
+próprio agent no Codex e no AGY).
 
 ## Bug relatado? Investigue antes de corrigir
 
@@ -320,6 +322,24 @@ Criticidade incerta = média.
 - **Precisa ler o repo**: padrões que só existem no código.
 - **Só se estiver no prompt**: tudo que foi combinado nesta conversa e
   não está em arquivo. Na dúvida, inclua.
+
+Checklist mínimo ao disparar subagent fora do Claude Code (Codex e AGY):
+
+- **Roteiro do agent e localização do plugin**: passe o caminho
+  resolvível de `agents/<nome>.md`. Se colar o conteúdo do roteiro no
+  prompt em vez do caminho, inclua também a raiz instalada do plugin
+  sempre que o subagent precisar ler skills sob demanda (incluindo
+  skills condicionais, como `convencoes-frontend` no
+  `revisor-arquiteto`).
+- **Skills do frontmatter**: todas as skills listadas em `skills:` do
+  agent — injetadas diretamente no prompt ou carregadas pelo subagent
+  antes de agir a partir de um caminho resolvível do plugin/catálogo de
+  skills (cada `agents/*.md` também as lista no início do corpo).
+- **`CAxx` aplicáveis**: texto completo dos critérios de aceitação,
+  regras de negócio, restrições técnicas e decisões combinadas na
+  conversa relevantes para a tarefa.
+- **Escopo de diff**: comando exato de diff ou worktree + lista de
+  arquivos da tarefa (obrigatório para revisores).
 
 ## Retorno enxuto dos agents
 
