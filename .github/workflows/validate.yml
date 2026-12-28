@@ -37,6 +37,9 @@ jobs:
       - name: Hook que bloqueia atribuição em commit e PR
         run: sh scripts/test-block-attribution.sh
 
+      - name: Validar seletores regex dos graders de eval
+        run: python3 scripts/test-eval-graders.py
+
       - name: Validar versões dos manifestos e do changelog
         run: |
           dir=plugins/dev-methodology

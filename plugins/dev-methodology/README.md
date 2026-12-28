@@ -174,16 +174,26 @@ arquivos nem o próprio `.gitignore` entrem no versionamento do projeto.
 
 `evals/` tem cenários de `claude plugin eval` que conferem o fluxo
 (endpoint novo gera spec, casos de teste e plano no formato certo;
-tarefa trivial vai direto; bug não gera spec nem plano e termina
-com a documentação final). Rode a partir
-desta pasta:
+tarefa pequena combina spec e plano em um único arquivo em
+`docs/planos/` com uma rodada de confirmação; tarefa trivial vai
+direto; bug não gera spec nem plano e termina com a documentação
+final; review de diff de UI dispara `revisor-acessibilidade` e
+`revisor-responsividade` junto com `revisor-arquiteto`, enquanto diff
+puramente backend/lógica dispara só `revisor-arquiteto`). Rode a
+partir desta pasta:
 
 ```bash
-claude plugin eval . --allow-tools Write Edit
+claude plugin eval . --allow-tools Write Edit --scaffold
 ```
 
-Os cenários não usam `Bash`: sem sandbox (bubblewrap) a ferramenta é
-recusada. Mude uma regra do fluxo → rode as evals antes do PR.
+`--scaffold` prepara as fixtures iniciais dos cenários que usam
+`case.yaml` (como `src/reports/summary.ts` em
+`tarefa-pequena-spec-e-plano-unicos`). No modo padrão `with-without`,
+graders `tool_used: Skill` contam apenas como indicadores
+(`scored: false`); para incluí-los na nota de regressão, rode também
+com `--ablation none`. Os cenários não usam `Bash`: sem sandbox
+(bubblewrap) a ferramenta é recusada. Mude uma regra do fluxo → rode
+as evals antes do PR.
 
 ## Versões
 
